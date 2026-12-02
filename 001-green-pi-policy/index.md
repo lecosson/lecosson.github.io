@@ -2,6 +2,8 @@
 
 **Effective date:** 2026-04-13
 
+**Extension changes by version:** [What's changed](../002-green-pi-changes/)
+
 ---
 
 ## 1. Overview
