@@ -1,6 +1,6 @@
 # Privacy Policy — Green π: site.querySelectorAll
 
-**Effective date:** 2026-04-13
+**Effective date:** 2026-12-03
 
 **Extension changes by version:** [What's changed](../002-green-pi-changes/)
 
@@ -16,23 +16,35 @@ Green π: site.querySelectorAll ("the Extension") is a browser extension for Goo
 
 **The Extension does not collect, transmit, or share any data.**
 
-- The Extension reads data from web pages you visit in order to perform its functionality (executing `querySelectorAll` queries on the current page's DOM).
-- Any data you choose to save is stored **locally on your device only**, using the browser's built-in local storage mechanisms (`IndexedDB` and `localStorage` / `chrome.storage.local`).
+What the Extension does with data:
+
+- **Scanned pages.** When you press "scan site", the Extension downloads the pages listed in the sitemap of the site opened in the current tab and saves their HTML **locally on your device** (`IndexedDB`). The saved pages are used only for your searches. A new scan of a site replaces its saved pages, and the "report" lets you delete the saved pages of any site.
+- **Search history.** The queries you run are remembered locally (`IndexedDB`) and offered as suggestions in the search fields. You can clear the history in Settings.
+- **Settings.** The last query of every search field and the scan delay are stored locally (`chrome.storage.local`).
+- Nothing is saved until you start a scan or run a search.
 - Data saved locally never leaves your device. It is not sent to any server, third-party service, cloud storage, or any other external destination — under any circumstances, with no exceptions.
 - The Extension contains **no analytics, no tracking scripts, no telemetry, and no advertising**.
-- The Extension does not store any data that you have not explicitly and intentionally chosen to save.
 
 ---
 
 ## 3. Permissions
 
-Permissions requested by the Extension are used solely to provide its core functionality (reading and querying page content). No permission is used to collect or transmit user data.
+Every permission is used solely to provide the functions described above. No permission is used to collect or transmit user data.
+
+- `sidePanel` — shows the interface of the Extension in the browser side panel.
+- `storage` — keeps your settings on your device.
+- `tabs`, `activeTab` — let the Extension know the address of the site opened in the current tab: this is the site that is scanned and searched.
+- Access to all sites — needed to download the pages of the site you scan. The Extension is a tool for any site, so the site is not known in advance. Pages are downloaded only when you start a scan.
+- `contextMenus` — adds the search items to the page context menu (selected text, link, image).
+- `notifications` (optional) — shows a notification when a scan is finished. It is not requested at install time.
 
 ---
 
 ## 4. Third Parties
 
 The Extension does not integrate with, communicate with, or send data to any third-party service or API.
+
+The only network requests the Extension makes are the downloads of pages from the site you scan — the same requests your browser makes when you open these pages. The links in Settings (this policy and the list of changes) open in a new tab only when you click them.
 
 ---
 
