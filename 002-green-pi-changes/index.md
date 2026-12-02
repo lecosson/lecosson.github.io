@@ -5,6 +5,22 @@ See also the [Privacy Policy](../001-green-pi-policy/).
 
 ---
 
+## 1.3 — 2026-12-03
+
+**Context menu**
+
+- Right-click a selected text, a link or an image on a page to search the scanned pages of the site for it: "Search this site for …", "Find pages linking here", "Find pages with this image".
+
+**Permissions**
+
+- `contextMenus` is added: it is needed for the items of the page context menu.
+
+**Privacy Policy**
+
+- The [Privacy Policy](../001-green-pi-policy/) now describes exactly what is stored on your device (scanned pages, search history, settings) and what every permission is used for.
+
+---
+
 ## 1.2 — 2026-12-02
 
 **Scan**
@@ -53,3 +69,4 @@ First version.
 - Report of scanned domains with the ability to delete the stored pages of a domain.
 - Settings: delay between page requests.
 - Light and dark theme.
+
