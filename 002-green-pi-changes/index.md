@@ -32,6 +32,7 @@ See also the [Privacy Policy](../001-green-pi-policy/).
 - A running operation is shown on its button.
 - "Clear log" is always available, also while an operation is running.
 - Search fields take the whole width in the wide layout.
+- Settings contain links to the Privacy Policy and to this page.
 
 **Permissions**
 
