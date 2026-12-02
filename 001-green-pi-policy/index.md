@@ -60,6 +60,12 @@ If this policy is updated, the revised version will be published at this URL wit
 
 ---
 
-## 9. Contact
+## 9. Version History
+
+The list of changes made in every version of the Extension is published on the [What's changed](../002-green-pi-changes/) page.
+
+---
+
+## 10. Contact
 
 If you have questions about this policy, you can send me a mail to [lecosson@gmail.com](mailto:lecosson@gmail.com).
