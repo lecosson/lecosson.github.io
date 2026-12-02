@@ -5,7 +5,7 @@ See also the [Privacy Policy](../001-green-pi-policy/).
 
 ---
 
-## 1.1 — 2026-12-02
+## 1.2 — 2026-12-02
 
 **Scan**
 
@@ -20,6 +20,8 @@ See also the [Privacy Policy](../001-green-pi-policy/).
 
 - The search runs through the same queue, found pages appear in the console one by one.
 - Search by regular expression, the domain report, "copy table" and "export csv" are available to everyone.
+- Search fields remember previous queries and offer them as suggestions. The history is stored locally and can be cleared in Settings.
+- Search fields check the query: a wrong CSS selector or XPath expression is highlighted while you type, a wrong regular expression — when you run the regex search.
 
 **Interrupt**
 
