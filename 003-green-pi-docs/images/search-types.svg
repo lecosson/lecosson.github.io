@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" width="760" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <title>Search types</title>
+  <desc>Four lines of page HTML, each with the search type and the query that finds it: source, text, CSS and XPath.</desc>
+
+  <rect x="0.5" y="0.5" width="759" height="329" rx="14" fill="#f6faf6" stroke="#d3e2d3"/>
+
+  <text x="30" y="36" font-size="13" font-weight="600" fill="#566356">A line of the page HTML</text>
+  <text x="408" y="36" font-size="13" font-weight="600" fill="#566356">Search type and a query that finds it</text>
+
+  <!-- source -->
+  <rect x="30" y="50" width="330" height="52" rx="8" fill="#ffffff" stroke="#cfdccf"/>
+  <rect x="30" y="50" width="6" height="52" rx="3" fill="#6a4fb3"/>
+  <text x="50" y="81" font-family="ui-monospace, Consolas, monospace" font-size="13" fill="#1f2a1f">&lt;!-- <tspan fill="#6a4fb3" font-weight="700">promo banner</tspan> --&gt;</text>
+  <path d="M368 76 H396 M389 70 L397 76 L389 82" fill="none" stroke="#6a4fb3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="408" y="62" width="74" height="28" rx="14" fill="#6a4fb3"/>
+  <text x="445" y="81" text-anchor="middle" font-size="13" font-weight="600" fill="#ffffff">source</text>
+  <text x="496" y="81" font-family="ui-monospace, Consolas, monospace" font-size="13" fill="#1f2a1f">promo banner</text>
+
+  <!-- text -->
+  <rect x="30" y="116" width="330" height="52" rx="8" fill="#ffffff" stroke="#cfdccf"/>
+  <rect x="30" y="116" width="6" height="52" rx="3" fill="#2e7d32"/>
+  <text x="50" y="147" font-family="ui-monospace, Consolas, monospace" font-size="13" fill="#1f2a1f">&lt;h2&gt;<tspan fill="#2e7d32" font-weight="700">Free shipping</tspan>&lt;/h2&gt;</text>
+  <path d="M368 142 H396 M389 136 L397 142 L389 148" fill="none" stroke="#2e7d32" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="408" y="128" width="74" height="28" rx="14" fill="#2e7d32"/>
+  <text x="445" y="147" text-anchor="middle" font-size="13" font-weight="600" fill="#ffffff">text</text>
+  <text x="496" y="147" font-family="ui-monospace, Consolas, monospace" font-size="13" fill="#1f2a1f">free shipping</text>
+
+  <!-- CSS -->
+  <rect x="30" y="182" width="330" height="52" rx="8" fill="#ffffff" stroke="#cfdccf"/>
+  <rect x="30" y="182" width="6" height="52" rx="3" fill="#1565c0"/>
+  <text x="50" y="213" font-family="ui-monospace, Consolas, monospace" font-size="13" fill="#1f2a1f">&lt;<tspan fill="#1565c0" font-weight="700">img</tspan> src="/box.png"&gt;</text>
+  <path d="M368 208 H396 M389 202 L397 208 L389 214" fill="none" stroke="#1565c0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="408" y="194" width="74" height="28" rx="14" fill="#1565c0"/>
+  <text x="445" y="213" text-anchor="middle" font-size="13" font-weight="600" fill="#ffffff">CSS</text>
+  <text x="496" y="213" font-family="ui-monospace, Consolas, monospace" font-size="13" fill="#1f2a1f">img:not([alt])</text>
+
+  <!-- XPath -->
+  <rect x="30" y="248" width="330" height="52" rx="8" fill="#ffffff" stroke="#cfdccf"/>
+  <rect x="30" y="248" width="6" height="52" rx="3" fill="#b3541e"/>
+  <text x="50" y="279" font-family="ui-monospace, Consolas, monospace" font-size="13" fill="#1f2a1f">&lt;<tspan fill="#b3541e" font-weight="700">a</tspan> href="/terms"&gt;<tspan fill="#b3541e" font-weight="700">Terms</tspan>&lt;/a&gt;</text>
+  <path d="M368 274 H396 M389 268 L397 274 L389 280" fill="none" stroke="#b3541e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="408" y="260" width="74" height="28" rx="14" fill="#b3541e"/>
+  <text x="445" y="279" text-anchor="middle" font-size="13" font-weight="600" fill="#ffffff">XPath</text>
+  <text x="496" y="279" font-family="ui-monospace, Consolas, monospace" font-size="13" fill="#1f2a1f">//a[text()="Terms"]</text>
+</svg>

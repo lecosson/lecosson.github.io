@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" width="760" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <title>How Green π works</title>
+  <desc>Three steps: scan the site, store the pages on your device, search them as many times as you like.</desc>
+
+  <rect x="0.5" y="0.5" width="759" height="249" rx="14" fill="#f6faf6" stroke="#d3e2d3"/>
+  <text x="380" y="36" text-anchor="middle" font-size="16" font-weight="600" fill="#1f2a1f">Scan once — search as many times as you like</text>
+
+  <!-- 1. Scan -->
+  <rect x="30" y="58" width="200" height="162" rx="10" fill="#ffffff" stroke="#cfdccf"/>
+  <circle cx="54" cy="82" r="12" fill="#2e7d32"/>
+  <text x="54" y="87" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">1</text>
+  <text x="74" y="87" font-size="15" font-weight="600" fill="#1f2a1f">Scan</text>
+  <g fill="#ffffff" stroke="#2e7d32" stroke-width="1.5">
+    <rect x="98" y="104" width="44" height="54" rx="4"/>
+    <rect x="108" y="110" width="44" height="54" rx="4"/>
+    <rect x="118" y="116" width="44" height="54" rx="4"/>
+  </g>
+  <g stroke="#9cc59e" stroke-width="2" stroke-linecap="round">
+    <line x1="126" y1="130" x2="154" y2="130"/>
+    <line x1="126" y1="140" x2="154" y2="140"/>
+    <line x1="126" y1="150" x2="146" y2="150"/>
+  </g>
+  <text x="130" y="192" text-anchor="middle" font-size="12" fill="#566356">Reads the sitemap and</text>
+  <text x="130" y="208" text-anchor="middle" font-size="12" fill="#566356">downloads every page</text>
+
+  <!-- arrow -->
+  <path d="M238 139 H268 M260 131 L270 139 L260 147" fill="none" stroke="#2e7d32" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- 2. Store -->
+  <rect x="280" y="58" width="200" height="162" rx="10" fill="#ffffff" stroke="#cfdccf"/>
+  <circle cx="304" cy="82" r="12" fill="#2e7d32"/>
+  <text x="304" y="87" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">2</text>
+  <text x="324" y="87" font-size="15" font-weight="600" fill="#1f2a1f">Store</text>
+  <g fill="#e8f3e8" stroke="#2e7d32" stroke-width="1.5">
+    <path d="M352 116 V158 A28 9 0 0 0 408 158 V116"/>
+    <ellipse cx="380" cy="116" rx="28" ry="9" fill="#ffffff"/>
+  </g>
+  <path d="M352 137 A28 9 0 0 0 408 137" fill="none" stroke="#9cc59e" stroke-width="1.5"/>
+  <text x="380" y="192" text-anchor="middle" font-size="12" fill="#566356">Pages stay on your device,</text>
+  <text x="380" y="208" text-anchor="middle" font-size="12" fill="#566356">nothing is sent anywhere</text>
+
+  <!-- arrow -->
+  <path d="M488 139 H518 M510 131 L520 139 L510 147" fill="none" stroke="#2e7d32" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- 3. Search -->
+  <rect x="530" y="58" width="200" height="162" rx="10" fill="#ffffff" stroke="#cfdccf"/>
+  <circle cx="554" cy="82" r="12" fill="#2e7d32"/>
+  <text x="554" y="87" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">3</text>
+  <text x="574" y="87" font-size="15" font-weight="600" fill="#1f2a1f">Search</text>
+  <circle cx="622" cy="132" r="20" fill="#e8f3e8" stroke="#2e7d32" stroke-width="2.5"/>
+  <line x1="637" y1="147" x2="652" y2="162" stroke="#2e7d32" stroke-width="4" stroke-linecap="round"/>
+  <text x="622" y="137" text-anchor="middle" font-size="14" font-weight="700" fill="#2e7d32">π</text>
+  <text x="630" y="192" text-anchor="middle" font-size="12" fill="#566356">By text, HTML source,</text>
+  <text x="630" y="208" text-anchor="middle" font-size="12" fill="#566356">CSS, XPath or regex</text>
+</svg>

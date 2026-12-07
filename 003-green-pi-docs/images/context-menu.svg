@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 260" width="760" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <title>Search from the page context menu</title>
+  <desc>Right-click a selected text, a link or an image on a page: the menu item starts a search in the side panel.</desc>
+
+  <rect x="0.5" y="0.5" width="759" height="259" rx="14" fill="#f6faf6" stroke="#d3e2d3"/>
+
+  <!-- page -->
+  <rect x="30" y="28" width="330" height="204" rx="8" fill="#ffffff" stroke="#b9c8b9"/>
+  <rect x="30" y="28" width="330" height="24" rx="8" fill="#eef2ee"/>
+  <rect x="30" y="44" width="330" height="8" fill="#eef2ee"/>
+  <circle cx="46" cy="40" r="4" fill="#c5d0c5"/><circle cx="60" cy="40" r="4" fill="#c5d0c5"/><circle cx="74" cy="40" r="4" fill="#c5d0c5"/>
+  <g stroke="#dfe6df" stroke-width="6" stroke-linecap="round">
+    <line x1="48" y1="74" x2="200" y2="74"/>
+    <line x1="48" y1="122" x2="150" y2="122"/>
+    <line x1="48" y1="140" x2="120" y2="140"/>
+    <line x1="48" y1="158" x2="140" y2="158"/>
+    <line x1="48" y1="176" x2="100" y2="176"/>
+    <line x1="48" y1="194" x2="130" y2="194"/>
+    <line x1="48" y1="212" x2="110" y2="212"/>
+  </g>
+  <!-- selection -->
+  <rect x="46" y="88" width="104" height="20" rx="3" fill="#b9d6f7"/>
+  <text x="50" y="103" font-size="13" fill="#1f2a1f">Free shipping</text>
+  <!-- cursor -->
+  <path d="M152 100 L152 118 L157 113 L161 121 L164 119.5 L160 112 L167 112 Z" fill="#1f2a1f" stroke="#ffffff" stroke-width="1"/>
+
+  <!-- menu -->
+  <rect x="166" y="112" width="184" height="104" rx="6" fill="#ffffff" stroke="#9aa69a"/>
+  <rect x="170" y="118" width="176" height="28" rx="4" fill="#e3f0e3"/>
+  <g font-size="11" fill="#1f2a1f">
+    <text x="196" y="130">Search this site for</text>
+    <text x="196" y="142" font-weight="600">"Free shipping"</text>
+    <text x="196" y="170" fill="#566356">Find pages linking here</text>
+    <text x="196" y="198" fill="#566356">Find pages with this image</text>
+  </g>
+  <g font-size="12" font-weight="700" fill="#2e7d32" text-anchor="middle">
+    <text x="183" y="137">π</text>
+    <text x="183" y="170">π</text>
+    <text x="183" y="198">π</text>
+  </g>
+  <line x1="170" y1="152" x2="346" y2="152" stroke="#e3e9e3"/>
+  <line x1="170" y1="182" x2="346" y2="182" stroke="#e3e9e3"/>
+
+  <!-- arrow -->
+  <path d="M372 130 H410 M401 122 L412 130 L401 138" fill="none" stroke="#2e7d32" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- panel -->
+  <rect x="424" y="28" width="306" height="204" rx="8" fill="#ffffff" stroke="#b9c8b9"/>
+  <rect x="424" y="28" width="306" height="52" rx="8" fill="#eef2ee"/>
+  <rect x="424" y="70" width="306" height="10" fill="#eef2ee"/>
+  <line x1="424" y1="80" x2="730" y2="80" stroke="#b9c8b9"/>
+  <text x="438" y="59" font-size="12" font-weight="700" fill="#1f2a1f">Search:</text>
+  <rect x="488" y="43" width="48" height="22" rx="8" fill="#ffffff" stroke="#b9c8b9"/>
+  <text x="494" y="58" font-size="11" fill="#1f2a1f">text</text>
+  <path d="M523 52 L527 57 L531 52" fill="none" stroke="#566356" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="544" y="41" width="174" height="26" rx="8" fill="#ffffff" stroke="#2e7d32" stroke-width="1.5"/>
+  <text x="554" y="58" font-size="12" fill="#1f2a1f">Free shipping</text>
+  <g font-family="ui-monospace, Consolas, monospace" font-size="11">
+    <text x="438" y="104" fill="#1f2a1f">Searching text: "Free shipping"…</text>
+    <text x="438" y="126" fill="#1565c0">https://example.com/</text><text x="586" y="126" fill="#1f2a1f">Home  (1)</text>
+    <text x="438" y="148" fill="#1565c0">https://example.com/cart</text><text x="614" y="148" fill="#1f2a1f">Cart  (2)</text>
+    <text x="438" y="170" fill="#1565c0">https://example.com/faq</text><text x="607" y="170" fill="#1f2a1f">FAQ  (3)</text>
+    <text x="438" y="194" fill="#1f2a1f">✅ Found 3 page(s) of 128 scanned</text>
+  </g>
+</svg>

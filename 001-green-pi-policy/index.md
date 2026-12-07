@@ -4,6 +4,8 @@
 
 **Extension changes by version:** [What's changed](../002-green-pi-changes/)
 
+**How to use the Extension:** [Quick start](../003-green-pi-docs/) · [User guide](../003-green-pi-docs/guide.html) · [Руководство на русском](../003-green-pi-docs/guide.ru.html)
+
 ---
 
 ## 1. Overview
@@ -19,8 +21,8 @@ Green π: site.querySelectorAll ("the Extension") is a browser extension for Goo
 What the Extension does with data:
 
 - **Scanned pages.** When you press "scan site", the Extension downloads the pages listed in the sitemap of the site opened in the current tab and saves their HTML **locally on your device** (`IndexedDB`). The saved pages are used only for your searches. A new scan of a site replaces its saved pages, and the "report" lets you delete the saved pages of any site.
-- **Search history.** The queries you run are remembered locally (`IndexedDB`) and offered as suggestions in the search fields. You can clear the history in Settings.
-- **Settings.** The last query of every search field and the scan delay are stored locally (`chrome.storage.local`).
+- **Search history.** The queries you run are remembered locally (`IndexedDB`) and offered as suggestions in the search field. You can clear the history in Settings.
+- **Settings.** The last search query, the selected search type and the scan delay are stored locally (`chrome.storage.local`).
 - Nothing is saved until you start a scan or run a search.
 - Data saved locally never leaves your device. It is not sent to any server, third-party service, cloud storage, or any other external destination — under any circumstances, with no exceptions.
 - The Extension contains **no analytics, no tracking scripts, no telemetry, and no advertising**.

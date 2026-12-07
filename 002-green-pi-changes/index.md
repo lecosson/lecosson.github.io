@@ -1,7 +1,7 @@
 # What's changed — Green π: site.querySelectorAll
 
 Changes of the extension by version, newest first.
-See also the [Privacy Policy](../001-green-pi-policy/).
+See also the [Privacy Policy](../001-green-pi-policy/) and the documentation: [Quick start](../003-green-pi-docs/) · [User guide](../003-green-pi-docs/guide.html) · [Руководство на русском](../003-green-pi-docs/guide.ru.html).
 
 ---
 
@@ -10,6 +10,19 @@ See also the [Privacy Policy](../001-green-pi-policy/).
 **Context menu**
 
 - Right-click a selected text, a link or an image on a page to search the scanned pages of the site for it: "Search this site for …", "Find pages linking here", "Find pages with this image".
+
+**Search**
+
+- One search row instead of four: choose the search type — text, text Regex, source, source Regex, CSS or XPath — in the list next to the "Search" label, type the query and press Enter or the search button. The query stays in the field when the type is changed; the history is still kept per type. The separate regex buttons and the Shift+Enter shortcut are gone: regex is now a search type.
+- A single q``uery can be removed from the history of a search field: click the cross in its row of the suggestion list, or highlight the row with the arrow keys and press Shift+Delete.
+
+**Documentation**
+
+- A [quick start](../003-green-pi-docs/) and a detailed [user guide](../003-green-pi-docs/guide.html) with illustrations, in English and in Russian. The quick start is shown in the extension console when the panel opens; the guide is linked from Settings.
+
+**Appearance**
+
+- The side panel is dark in incognito windows, like the rest of the Chrome interface there. Before, it followed only the system theme.
 
 **Permissions**
 
