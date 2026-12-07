@@ -5,7 +5,7 @@ See also the [Privacy Policy](../001-green-pi-policy/) and the documentation: [Q
 
 ---
 
-## 1.3 — 2026-12-07
+## 1.4 — 2026-12-08
 
 **Languages**
 
@@ -15,10 +15,6 @@ See also the [Privacy Policy](../001-green-pi-policy/) and the documentation: [Q
 **Notifications**
 
 - A new checkbox in Settings, "Notify when a scan is finished": ticking it asks Chrome for the optional `notifications` permission, unticking it gives the permission back. Before, there was no way to allow the notification from the interface.
-
-**Context menu**
-
-- Right-click a selected text, a link or an image on a page to search the scanned pages of the site for it: "Search this site for …", "Find pages linking here", "Find pages with this image".
 
 **Search**
 
@@ -39,8 +35,19 @@ See also the [Privacy Policy](../001-green-pi-policy/) and the documentation: [Q
 
 **Permissions**
 
-- `contextMenus` is added: it is needed for the items of the page context menu.
 - `tabs` and `activeTab` are removed: the access to sites, which the scan needs anyway, already lets the extension know the address of the current tab.
+
+---
+
+## 1.3 — 2026-12-03
+
+**Context menu**
+
+- Right-click a selected text, a link or an image on a page to search the scanned pages of the site for it: "Search this site for …", "Find pages linking here", "Find pages with this image".
+
+**Permissions**
+
+- `contextMenus` is added: it is needed for the items of the page context menu.
 
 **Privacy Policy**
 
