@@ -18,7 +18,7 @@ See also the [Privacy Policy](../001-green-pi-policy/) and the documentation: [Q
 
 **Documentation**
 
-- A [quick start](../003-green-pi-docs/) and a detailed [user guide](../003-green-pi-docs/guide.html) with illustrations, in English and in Russian. The quick start is shown in the extension console when the panel opens; the guide is linked from Settings.
+- A [quick start](../003-green-pi-docs/) and a detailed [user guide](../003-green-pi-docs/guide.html) with illustrations, in English and in Russian. The quick start, with its illustration, is shown as one message in the extension console when the panel opens; the guide is linked from Settings.
 
 **Console**
 
