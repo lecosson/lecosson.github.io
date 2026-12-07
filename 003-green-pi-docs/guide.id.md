@@ -19,11 +19,12 @@ Green π adalah ekstensi Chrome yang mencari di semua halaman situs sekaligus: b
 5. [Pencarian](#pencarian)
 6. [Mengolah hasil](#mengolah-hasil)
 7. [Mencari dari menu halaman](#mencari-dari-menu-halaman)
-8. [Laporan dan menghapus halaman tersimpan](#laporan-dan-menghapus-halaman-tersimpan)
-9. [Pengaturan](#pengaturan)
-10. [Kueri yang berguna](#kueri-yang-berguna)
-11. [Privasi](#privasi)
-12. [Jika ada masalah](#jika-ada-masalah)
+8. [Audit SEO](#audit-seo)
+9. [Laporan dan menghapus halaman tersimpan](#laporan-dan-menghapus-halaman-tersimpan)
+10. [Pengaturan](#pengaturan)
+11. [Kueri yang berguna](#kueri-yang-berguna)
+12. [Privasi](#privasi)
+13. [Jika ada masalah](#jika-ada-masalah)
 
 ## Cara kerja
 
@@ -51,7 +52,7 @@ Panel selalu bekerja dengan situs di tab aktif. Pindah ke tab lain, dan baris **
 
 | # | Bagian | Kegunaannya |
 |---|--------|-------------|
-| 1 | **Tindakan** | `Pindai situs`, `Laporan`, `Bersihkan log`, `Hentikan tindakan` |
+| 1 | **Tindakan** | `Pindai situs`, `Audit SEO`, `Laporan`, `Bersihkan log`, `Hentikan tindakan` |
 | 2 | **Status**, **Situs**, **Pindaian terakhir**, **Dipindai** | Apa yang sedang dikerjakan ekstensi, situs di tab aktif, kapan situs dipindai, dan berapa halaman yang tersimpan |
 | 3 | **Cari** | Daftar jenis pencarian, kolom kueri, dan tombol `Cari` |
 | 4 | **Hasil** | Tombol untuk halaman yang ditemukan; baris ini muncul jika ada yang ditemukan |
@@ -133,6 +134,21 @@ Klik kanan di halaman situs yang sudah dipindai:
 | Gambar | `Cari halaman dengan gambar ini` | Alamat gambar, sebagai pencarian **sumber** |
 
 Panel terbuka, jenis pencarian dan kueri terisi, lalu pencarian dimulai. Untuk tautan ke situs yang sama, hanya jalurnya yang dicari (`/about`), karena tautan yang sama bisa ditulis dengan berbagai cara di HTML.
+
+## Audit SEO
+
+Tekan **Audit SEO** untuk memeriksa sekaligus semua halaman situs saat ini yang telah dipindai terhadap masalah yang umum. Tidak ada yang diunduh: audit membaca halaman yang disimpan oleh pemindaian terakhir.
+
+Konsol menampilkan satu baris per pemeriksaan dengan jumlah halaman yang bermasalah:
+
+- judul tidak ada, kosong, atau lebih dari 60 karakter;
+- meta deskripsi tidak ada atau kosong;
+- tidak ada judul H1, atau lebih dari satu;
+- halaman ditutup dari pengindeksan (noindex);
+- tidak ada tautan canonical, bahasa halaman (`html lang`), atau meta tag viewport;
+- gambar tanpa teks alt, tautan tanpa teks, sumber daya yang dimuat melalui `http://`.
+
+Tombol `tampilkan halaman` pada baris menjalankan pencarian biasa untuk masalah itu: halaman muncul di konsol dan di baris **Hasil**, tempat Anda dapat membuka, menyalin, atau mengekspornya. Kueri pemeriksaan dimasukkan ke kolom pencarian, sehingga Anda dapat melihat cara kerjanya dan mengubahnya.
 
 ## Laporan dan menghapus halaman tersimpan
 

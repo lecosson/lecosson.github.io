@@ -24,11 +24,12 @@ Green π is a Chrome extension that searches all pages of a site at once: by vis
 5. [Search](#search)
 6. [Work with the results](#work-with-the-results)
 7. [Search from the page menu](#search-from-the-page-menu)
-8. [Report and deleting saved pages](#report-and-deleting-saved-pages)
-9. [Settings](#settings)
-10. [Useful queries](#useful-queries)
-11. [Privacy](#privacy)
-12. [If something goes wrong](#if-something-goes-wrong)
+8. [SEO audit](#seo-audit)
+9. [Report and deleting saved pages](#report-and-deleting-saved-pages)
+10. [Settings](#settings)
+11. [Useful queries](#useful-queries)
+12. [Privacy](#privacy)
+13. [If something goes wrong](#if-something-goes-wrong)
 
 ## How it works
 
@@ -56,7 +57,7 @@ The panel always works with the site of the active tab. Switch to another tab an
 
 | # | Part | What it is for |
 |---|------|----------------|
-| 1 | **Actions** | `scan site`, `report`, `clear log`, `interrupt action` |
+| 1 | **Actions** | `scan site`, `SEO audit`, `report`, `clear log`, `interrupt action` |
 | 2 | **Status**, **Site**, **Last scan**, **Scanned** | What the extension is doing, the site of the active tab, when it was scanned and how many pages are saved |
 | 3 | **Search** | The list of search types, the query field and the `search` button |
 | 4 | **Results** | Buttons for the found pages; the row appears when something is found |
@@ -138,6 +139,21 @@ Right-click on a page of a scanned site:
 | An image | `Find pages with this image` | The address of the image, as a **source** search |
 
 The panel opens, the search type and the query are filled in, and the search starts. For a link to the same site only the path is searched (`/about`), because the same link can be written in HTML in different ways.
+
+## SEO audit
+
+Press **SEO audit** to check all scanned pages of the current site for common problems at once. Nothing is downloaded: the audit reads the pages saved by the last scan.
+
+The console shows one line per check with the number of pages that have the problem:
+
+- the title is missing or empty, or longer than 60 characters;
+- the meta description is missing or empty;
+- there is no H1 heading, or more than one;
+- the page is closed from indexing (noindex);
+- there is no canonical link, no page language (`html lang`) or no viewport meta tag;
+- images without alt text, links without text, resources loaded over `http://`.
+
+The `show pages` button in a line runs the usual search for that problem: the pages appear in the console and in the **Results** row, where you can open, copy or export them. The query of the check is put into the search field, so you can see how it works and change it.
 
 ## Report and deleting saved pages
 

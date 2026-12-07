@@ -19,11 +19,12 @@ Green π est une extension Chrome qui cherche dans toutes les pages d'un site à
 5. [Recherche](#recherche)
 6. [Utiliser les résultats](#utiliser-les-résultats)
 7. [Recherche depuis le menu de la page](#recherche-depuis-le-menu-de-la-page)
-8. [Rapport et suppression des pages enregistrées](#rapport-et-suppression-des-pages-enregistrées)
-9. [Paramètres](#paramètres)
-10. [Requêtes utiles](#requêtes-utiles)
-11. [Confidentialité](#confidentialité)
-12. [En cas de problème](#en-cas-de-problème)
+8. [Audit SEO](#audit-seo)
+9. [Rapport et suppression des pages enregistrées](#rapport-et-suppression-des-pages-enregistrées)
+10. [Paramètres](#paramètres)
+11. [Requêtes utiles](#requêtes-utiles)
+12. [Confidentialité](#confidentialité)
+13. [En cas de problème](#en-cas-de-problème)
 
 ## Comment ça marche
 
@@ -51,7 +52,7 @@ Le panneau travaille toujours avec le site de l'onglet actif. Passez à un autre
 
 | # | Partie | À quoi elle sert |
 |---|--------|------------------|
-| 1 | **Actions** | `Analyser le site`, `Rapport`, `Vider le journal`, `Interrompre` |
+| 1 | **Actions** | `Analyser le site`, `Audit SEO`, `Rapport`, `Vider le journal`, `Interrompre` |
 | 2 | **État**, **Site**, **Dernière analyse**, **Analysées** | Ce que fait l'extension, le site de l'onglet actif, la date de son analyse et le nombre de pages enregistrées |
 | 3 | **Recherche** | La liste des types de recherche, le champ de requête et le bouton `Rechercher` |
 | 4 | **Résultats** | Les boutons pour les pages trouvées ; la ligne apparaît dès que quelque chose est trouvé |
@@ -133,6 +134,21 @@ Faites un clic droit sur une page d'un site analysé :
 | Une image | `Trouver les pages avec cette image` | L'adresse de l'image, avec une recherche de type **source** |
 
 Le panneau s'ouvre, le type de recherche et la requête sont remplis, et la recherche démarre. Pour un lien vers le même site, seul le chemin est recherché (`/about`), car un même lien peut s'écrire de plusieurs façons dans le HTML.
+
+## Audit SEO
+
+Cliquez sur **Audit SEO** pour vérifier d'un coup toutes les pages analysées du site actuel à la recherche des problèmes courants. Rien n'est téléchargé : l'audit lit les pages enregistrées lors de la dernière analyse.
+
+La console affiche une ligne par vérification avec le nombre de pages concernées :
+
+- le titre est absent, vide ou dépasse 60 caractères ;
+- la meta description est absente ou vide ;
+- il n'y a aucun titre H1, ou plus d'un ;
+- la page est fermée à l'indexation (noindex) ;
+- il manque le lien canonical, la langue de la page (`html lang`) ou la balise meta viewport ;
+- images sans texte alt, liens sans texte, ressources chargées en `http://`.
+
+Le bouton `voir les pages` d'une ligne lance la recherche habituelle de ce problème : les pages apparaissent dans la console et dans la ligne **Résultats**, où vous pouvez les ouvrir, les copier ou les exporter. La requête de la vérification est placée dans le champ de recherche : vous voyez comment elle fonctionne et pouvez la modifier.
 
 ## Rapport et suppression des pages enregistrées
 

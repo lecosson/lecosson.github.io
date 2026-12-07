@@ -31,15 +31,17 @@
   <!-- action buttons -->
   <g fill="#ffffff" stroke="#b9c8b9">
     <rect x="124" y="36" width="66" height="22" rx="8"/>
-    <rect x="196" y="36" width="52" height="22" rx="8"/>
-    <rect x="254" y="36" width="64" height="22" rx="8"/>
-    <rect x="124" y="64" width="104" height="22" rx="8"/>
+    <rect x="196" y="36" width="66" height="22" rx="8"/>
+    <rect x="268" y="36" width="52" height="22" rx="8"/>
+    <rect x="124" y="64" width="64" height="22" rx="8"/>
+    <rect x="194" y="64" width="104" height="22" rx="8"/>
   </g>
   <g font-size="11" fill="#1565c0" text-anchor="middle">
     <text x="157" y="51">scan site</text>
-    <text x="222" y="51">report</text>
-    <text x="286" y="51">clear log</text>
-    <text x="176" y="79" fill="#8a948a">interrupt action</text>
+    <text x="229" y="51">SEO audit</text>
+    <text x="294" y="51">report</text>
+    <text x="156" y="79">clear log</text>
+    <text x="246" y="79" fill="#8a948a">interrupt action</text>
   </g>
   <!-- gear -->
   <circle cx="412" cy="46" r="11" fill="#ffffff" stroke="#b9c8b9"/>

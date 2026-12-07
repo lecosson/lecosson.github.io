@@ -19,11 +19,12 @@ O Green π é uma extensão do Chrome que busca em todas as páginas de um site 
 5. [Buscar](#buscar)
 6. [Trabalhar com os resultados](#trabalhar-com-os-resultados)
 7. [Buscar pelo menu da página](#buscar-pelo-menu-da-página)
-8. [Relatório e exclusão de páginas salvas](#relatório-e-exclusão-de-páginas-salvas)
-9. [Configurações](#configurações)
-10. [Consultas úteis](#consultas-úteis)
-11. [Privacidade](#privacidade)
-12. [Se algo der errado](#se-algo-der-errado)
+8. [Auditoria SEO](#auditoria-seo)
+9. [Relatório e exclusão de páginas salvas](#relatório-e-exclusão-de-páginas-salvas)
+10. [Configurações](#configurações)
+11. [Consultas úteis](#consultas-úteis)
+12. [Privacidade](#privacidade)
+13. [Se algo der errado](#se-algo-der-errado)
 
 ## Como funciona
 
@@ -51,7 +52,7 @@ O painel sempre trabalha com o site da aba ativa. Mude para outra aba e a linha 
 
 | # | Parte | Para que serve |
 |---|-------|----------------|
-| 1 | **Ações** | `Escanear site`, `Relatório`, `Limpar log`, `Interromper` |
+| 1 | **Ações** | `Escanear site`, `Auditoria SEO`, `Relatório`, `Limpar log`, `Interromper` |
 | 2 | **Status**, **Site**, **Último escaneamento**, **Escaneadas** | O que a extensão está fazendo, o site da aba ativa, quando ele foi escaneado e quantas páginas estão salvas |
 | 3 | **Busca** | A lista de tipos de busca, o campo de consulta e o botão `Buscar` |
 | 4 | **Resultados** | Botões para as páginas encontradas; a linha aparece quando algo é encontrado |
@@ -133,6 +134,21 @@ Clique com o botão direito em uma página de um site escaneado:
 | Uma imagem | `Buscar páginas com esta imagem` | O endereço da imagem, como busca do tipo **código** |
 
 O painel abre, o tipo de busca e a consulta são preenchidos e a busca começa. Para um link que leva ao mesmo site, só o caminho é buscado (`/about`), porque o mesmo link pode ser escrito no HTML de formas diferentes.
+
+## Auditoria SEO
+
+Prima **Auditoria SEO** para verificar de uma só vez todas as páginas analisadas do site atual à procura de problemas comuns. Nada é descarregado: a auditoria lê as páginas guardadas pela última análise.
+
+A consola mostra uma linha por verificação com o número de páginas que têm o problema:
+
+- o título está em falta, vazio ou tem mais de 60 caracteres;
+- a meta descrição está em falta ou vazia;
+- não há cabeçalho H1 ou há mais de um;
+- a página está fechada à indexação (noindex);
+- falta o link canonical, o idioma da página (`html lang`) ou a meta tag viewport;
+- imagens sem texto alt, links sem texto, recursos carregados por `http://`.
+
+O botão `mostrar páginas` numa linha executa a pesquisa habitual desse problema: as páginas aparecem na consola e na linha **Resultados**, onde pode abri-las, copiá-las ou exportá-las. A consulta da verificação é colocada no campo de pesquisa, para que veja como funciona e a possa alterar.
 
 ## Relatório e exclusão de páginas salvas
 

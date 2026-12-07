@@ -16,6 +16,10 @@ See also the [Privacy Policy](../001-green-pi-policy/) and the documentation: [Q
 
 - A new checkbox in Settings, "Notify when a scan is finished": ticking it asks Chrome for the optional `notifications` permission, unticking it gives the permission back. Before, there was no way to allow the notification from the interface.
 
+**SEO audit**
+
+- A new button, "SEO audit", checks all scanned pages of the current site for twelve common problems at once: a missing or too long title, a missing meta description, no H1 heading or several of them, noindex, a missing canonical link, page language or viewport meta tag, images without alt text, links without text and resources loaded over `http://`. The console shows the number of pages for every problem; the "show pages" button in a line runs the usual search for it, so the pages can be opened, copied or exported. Nothing is downloaded: the audit reads the pages saved by the last scan.
+
 **Search**
 
 - One search row instead of four: choose the search type — text, text Regex, source, source Regex, CSS or XPath — in the list next to the "Search" label, type the query and press Enter or the search button. The query stays in the field when the type is changed; the history is still kept per type. The separate regex buttons and the Shift+Enter shortcut are gone: regex is now a search type.

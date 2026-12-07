@@ -19,11 +19,12 @@ Green π to rozszerzenie Chrome, które przeszukuje wszystkie strony witryny nar
 5. [Wyszukiwanie](#wyszukiwanie)
 6. [Praca z wynikami](#praca-z-wynikami)
 7. [Wyszukiwanie z menu strony](#wyszukiwanie-z-menu-strony)
-8. [Raport i usuwanie zapisanych stron](#raport-i-usuwanie-zapisanych-stron)
-9. [Ustawienia](#ustawienia)
-10. [Przydatne zapytania](#przydatne-zapytania)
-11. [Prywatność](#prywatność)
-12. [Gdy coś nie działa](#gdy-coś-nie-działa)
+8. [Audyt SEO](#audyt-seo)
+9. [Raport i usuwanie zapisanych stron](#raport-i-usuwanie-zapisanych-stron)
+10. [Ustawienia](#ustawienia)
+11. [Przydatne zapytania](#przydatne-zapytania)
+12. [Prywatność](#prywatność)
+13. [Gdy coś nie działa](#gdy-coś-nie-działa)
 
 ## Jak to działa
 
@@ -51,7 +52,7 @@ Panel zawsze pracuje z witryną z aktywnej karty. Przejdź na inną kartę, a wi
 
 | # | Część | Do czego służy |
 |---|-------|----------------|
-| 1 | **Akcje** | `skanuj witrynę`, `raport`, `wyczyść dziennik`, `przerwij działanie` |
+| 1 | **Akcje** | `skanuj witrynę`, `Audyt SEO`, `raport`, `wyczyść dziennik`, `przerwij działanie` |
 | 2 | **Status**, **Witryna**, **Ostatni skan**, **Zeskanowano** | Co robi rozszerzenie, witryna z aktywnej karty, kiedy ją skanowano i ile stron zapisano |
 | 3 | **Szukaj** | Lista rodzajów wyszukiwania, pole zapytania i przycisk `szukaj` |
 | 4 | **Wyniki** | Przyciski dla znalezionych stron; wiersz pojawia się, gdy coś zostanie znalezione |
@@ -133,6 +134,21 @@ Kliknij prawym przyciskiem myszy na stronie zeskanowanej witryny:
 | Obraz | `Znajdź strony z tym obrazem` | Adres obrazu, wyszukiwaniem rodzaju **źródło** |
 
 Panel się otworzy, rodzaj wyszukiwania i zapytanie zostaną wpisane, a wyszukiwanie się rozpocznie. Dla linku do tej samej witryny wyszukiwana jest tylko ścieżka (`/about`), bo ten sam link można zapisać w HTML na różne sposoby.
+
+## Audyt SEO
+
+Naciśnij **Audyt SEO**, aby za jednym razem sprawdzić wszystkie zeskanowane strony bieżącej witryny pod kątem typowych problemów. Nic nie jest pobierane: audyt czyta strony zapisane podczas ostatniego skanowania.
+
+W konsoli pojawia się jeden wiersz na każdą kontrolę z liczbą stron, na których występuje problem:
+
+- brak tytułu, tytuł jest pusty lub dłuższy niż 60 znaków;
+- brak opisu meta description lub opis jest pusty;
+- brak nagłówka H1 albo jest ich więcej niż jeden;
+- strona jest zamknięta dla indeksowania (noindex);
+- brak linku canonical, języka strony (`html lang`) lub metatagu viewport;
+- obrazy bez tekstu alt, linki bez tekstu, zasoby ładowane przez `http://`.
+
+Przycisk `pokaż strony` w wierszu uruchamia zwykłe wyszukiwanie tego problemu: strony pojawiają się w konsoli i w wierszu **Wyniki**, gdzie można je otworzyć, skopiować lub wyeksportować. Zapytanie kontroli trafia do pola wyszukiwania, więc widać, jak działa, i można je zmienić.
 
 ## Raport i usuwanie zapisanych stron
 

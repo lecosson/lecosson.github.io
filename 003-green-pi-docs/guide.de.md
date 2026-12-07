@@ -19,11 +19,12 @@ Green π ist eine Chrome-Erweiterung, die alle Seiten einer Website auf einmal d
 5. [Suchen](#suchen)
 6. [Mit den Ergebnissen arbeiten](#mit-den-ergebnissen-arbeiten)
 7. [Suche über das Kontextmenü](#suche-über-das-kontextmenü)
-8. [Bericht und Löschen gespeicherter Seiten](#bericht-und-löschen-gespeicherter-seiten)
-9. [Einstellungen](#einstellungen)
-10. [Nützliche Suchanfragen](#nützliche-suchanfragen)
-11. [Datenschutz](#datenschutz)
-12. [Wenn etwas nicht klappt](#wenn-etwas-nicht-klappt)
+8. [SEO-Audit](#seo-audit)
+9. [Bericht und Löschen gespeicherter Seiten](#bericht-und-löschen-gespeicherter-seiten)
+10. [Einstellungen](#einstellungen)
+11. [Nützliche Suchanfragen](#nützliche-suchanfragen)
+12. [Datenschutz](#datenschutz)
+13. [Wenn etwas nicht klappt](#wenn-etwas-nicht-klappt)
 
 ## So funktioniert es
 
@@ -51,7 +52,7 @@ Die Seitenleiste arbeitet immer mit der Website des aktiven Tabs. Wechseln Sie z
 
 | # | Bereich | Wozu er dient |
 |---|---------|---------------|
-| 1 | **Aktionen** | `Website scannen`, `Bericht`, `Protokoll leeren`, `Vorgang abbrechen` |
+| 1 | **Aktionen** | `Website scannen`, `SEO-Audit`, `Bericht`, `Protokoll leeren`, `Vorgang abbrechen` |
 | 2 | **Status**, **Website**, **Letzter Scan**, **Gescannt** | Was die Erweiterung gerade tut, die Website des aktiven Tabs, wann sie gescannt wurde und wie viele Seiten gespeichert sind |
 | 3 | **Suche** | Die Liste der Sucharten, das Eingabefeld und die Schaltfläche `Suchen` |
 | 4 | **Ergebnisse** | Schaltflächen für die gefundenen Seiten; die Zeile erscheint, sobald etwas gefunden wurde |
@@ -133,6 +134,21 @@ Klicken Sie auf einer Seite einer gescannten Website mit der rechten Maustaste:
 | Ein Bild | `Seiten mit diesem Bild finden` | Die Adresse des Bildes, als Suche vom Typ **Quelltext** |
 
 Die Seitenleiste öffnet sich, Suchart und Anfrage werden eingetragen, und die Suche startet. Bei einem Link auf dieselbe Website wird nur der Pfad gesucht (`/about`), denn derselbe Link kann im HTML unterschiedlich geschrieben sein.
+
+## SEO-Audit
+
+Klicken Sie auf **SEO-Audit**, um alle gescannten Seiten der aktuellen Website auf einmal auf häufige Probleme zu prüfen. Es wird nichts heruntergeladen: Das Audit liest die Seiten, die beim letzten Scan gespeichert wurden.
+
+Die Konsole zeigt pro Prüfung eine Zeile mit der Anzahl der Seiten, die das Problem haben:
+
+- der Titel fehlt, ist leer oder länger als 60 Zeichen;
+- die Meta-Beschreibung fehlt oder ist leer;
+- es gibt keine H1-Überschrift oder mehr als eine;
+- die Seite ist von der Indexierung ausgeschlossen (noindex);
+- es fehlt der Canonical-Link, die Seitensprache (`html lang`) oder das Viewport-Meta-Tag;
+- Bilder ohne Alt-Text, Links ohne Text, über `http://` geladene Ressourcen.
+
+Die Schaltfläche `Seiten zeigen` in einer Zeile startet die gewöhnliche Suche nach diesem Problem: Die Seiten erscheinen in der Konsole und in der Zeile **Ergebnisse**, wo Sie sie öffnen, kopieren oder exportieren können. Die Suchanfrage der Prüfung wird in das Suchfeld eingetragen, sodass Sie sehen, wie sie funktioniert, und sie ändern können.
 
 ## Bericht und Löschen gespeicherter Seiten
 

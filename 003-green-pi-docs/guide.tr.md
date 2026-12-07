@@ -19,11 +19,12 @@ Green π, bir sitenin bütün sayfalarında aynı anda arama yapan bir Chrome uz
 5. [Arama](#arama)
 6. [Sonuçlarla çalışma](#sonuçlarla-çalışma)
 7. [Sayfa menüsünden arama](#sayfa-menüsünden-arama)
-8. [Rapor ve kayıtlı sayfaları silme](#rapor-ve-kayıtlı-sayfaları-silme)
-9. [Ayarlar](#ayarlar)
-10. [Yararlı sorgular](#yararlı-sorgular)
-11. [Gizlilik](#gizlilik)
-12. [Bir sorun çıkarsa](#bir-sorun-çıkarsa)
+8. [SEO denetimi](#seo-denetimi)
+9. [Rapor ve kayıtlı sayfaları silme](#rapor-ve-kayıtlı-sayfaları-silme)
+10. [Ayarlar](#ayarlar)
+11. [Yararlı sorgular](#yararlı-sorgular)
+12. [Gizlilik](#gizlilik)
+13. [Bir sorun çıkarsa](#bir-sorun-çıkarsa)
 
 ## Nasıl çalışır
 
@@ -51,7 +52,7 @@ Panel her zaman etkin sekmedeki siteyle çalışır. Başka bir sekmeye geçtiğ
 
 | # | Bölüm | Ne işe yarar |
 |---|-------|--------------|
-| 1 | **İşlemler** | `Siteyi tara`, `Rapor`, `Günlüğü temizle`, `İşlemi durdur` |
+| 1 | **İşlemler** | `Siteyi tara`, `SEO denetimi`, `Rapor`, `Günlüğü temizle`, `İşlemi durdur` |
 | 2 | **Durum**, **Site**, **Son tarama**, **Taranan** | Uzantının o anda ne yaptığı, etkin sekmedeki site, sitenin ne zaman tarandığı ve kaç sayfanın kayıtlı olduğu |
 | 3 | **Arama** | Arama türleri listesi, sorgu alanı ve `Ara` düğmesi |
 | 4 | **Sonuçlar** | Bulunan sayfalar için düğmeler; bu satır bir şey bulunduğunda görünür |
@@ -133,6 +134,21 @@ Taranmış bir sitenin sayfasında sağ tıklayın:
 | Bir görsele | `Bu görselin geçtiği sayfaları bul` | Görselin adresi, **kaynak** aramasıyla |
 
 Panel açılır, arama türü ve sorgu doldurulur ve arama başlar. Aynı siteye giden bir bağlantıda yalnızca yol aranır (`/about`), çünkü aynı bağlantı HTML'de farklı biçimlerde yazılmış olabilir.
+
+## SEO denetimi
+
+Geçerli sitenin taranan tüm sayfalarını yaygın sorunlar açısından tek seferde denetlemek için **SEO denetimi** düğmesine basın. Hiçbir şey indirilmez: denetim, son taramada kaydedilen sayfaları okur.
+
+Konsolda her denetim için, sorunun bulunduğu sayfa sayısını gösteren bir satır görünür:
+
+- başlık yok, boş veya 60 karakterden uzun;
+- meta açıklama yok veya boş;
+- H1 başlığı yok ya da birden fazla;
+- sayfa dizine eklemeye kapalı (noindex);
+- canonical bağlantısı, sayfa dili (`html lang`) veya viewport meta etiketi yok;
+- alt metni olmayan görseller, metni olmayan bağlantılar, `http://` üzerinden yüklenen kaynaklar.
+
+Satırdaki `sayfaları göster` düğmesi o sorun için normal aramayı çalıştırır: sayfalar konsolda ve **Sonuçlar** satırında görünür; burada onları açabilir, kopyalayabilir veya dışa aktarabilirsiniz. Denetimin sorgusu arama alanına yazılır; böylece nasıl çalıştığını görebilir ve değiştirebilirsiniz.
 
 ## Rapor ve kayıtlı sayfaları silme
 

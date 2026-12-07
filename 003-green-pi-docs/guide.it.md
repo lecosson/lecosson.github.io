@@ -19,11 +19,12 @@ Green π è un'estensione per Chrome che cerca in tutte le pagine di un sito con
 5. [Ricerca](#ricerca)
 6. [Lavorare con i risultati](#lavorare-con-i-risultati)
 7. [Ricerca dal menu della pagina](#ricerca-dal-menu-della-pagina)
-8. [Report ed eliminazione delle pagine salvate](#report-ed-eliminazione-delle-pagine-salvate)
-9. [Impostazioni](#impostazioni)
-10. [Query utili](#query-utili)
-11. [Privacy](#privacy)
-12. [Se qualcosa va storto](#se-qualcosa-va-storto)
+8. [Audit SEO](#audit-seo)
+9. [Report ed eliminazione delle pagine salvate](#report-ed-eliminazione-delle-pagine-salvate)
+10. [Impostazioni](#impostazioni)
+11. [Query utili](#query-utili)
+12. [Privacy](#privacy)
+13. [Se qualcosa va storto](#se-qualcosa-va-storto)
 
 ## Come funziona
 
@@ -51,7 +52,7 @@ Il pannello lavora sempre con il sito della scheda attiva. Se passi a un'altra s
 
 | # | Parte | A cosa serve |
 |---|-------|--------------|
-| 1 | **Azioni** | `Scansiona sito`, `Report`, `Svuota log`, `Interrompi` |
+| 1 | **Azioni** | `Scansiona sito`, `Audit SEO`, `Report`, `Svuota log`, `Interrompi` |
 | 2 | **Stato**, **Sito**, **Ultima scansione**, **Scansionate** | Che cosa sta facendo l'estensione, il sito della scheda attiva, quando è stato scansionato e quante pagine sono salvate |
 | 3 | **Ricerca** | L'elenco dei tipi di ricerca, il campo della query e il pulsante `Cerca` |
 | 4 | **Risultati** | I pulsanti per le pagine trovate; la riga compare quando viene trovato qualcosa |
@@ -133,6 +134,21 @@ Fai clic con il tasto destro su una pagina di un sito scansionato:
 | Un'immagine | `Trova le pagine con questa immagine` | L'indirizzo dell'immagine, con una ricerca di tipo **sorgente** |
 
 Il pannello si apre, il tipo di ricerca e la query vengono compilati e la ricerca parte. Per un link allo stesso sito si cerca solo il percorso (`/about`), perché lo stesso link può essere scritto nell'HTML in modi diversi.
+
+## Audit SEO
+
+Premi **Audit SEO** per controllare in una volta tutte le pagine scansionate del sito corrente alla ricerca dei problemi più comuni. Non viene scaricato nulla: l'audit legge le pagine salvate dall'ultima scansione.
+
+La console mostra una riga per ogni controllo con il numero di pagine che presentano il problema:
+
+- il titolo manca, è vuoto o supera i 60 caratteri;
+- la meta description manca o è vuota;
+- non c'è alcun titolo H1 oppure ce n'è più di uno;
+- la pagina è esclusa dall'indicizzazione (noindex);
+- manca il link canonical, la lingua della pagina (`html lang`) o il meta tag viewport;
+- immagini senza testo alt, link senza testo, risorse caricate tramite `http://`.
+
+Il pulsante `mostra pagine` nella riga avvia la normale ricerca di quel problema: le pagine compaiono nella console e nella riga **Risultati**, dove puoi aprirle, copiarle o esportarle. La query del controllo viene inserita nel campo di ricerca, così puoi vedere come funziona e modificarla.
 
 ## Report ed eliminazione delle pagine salvate
 
