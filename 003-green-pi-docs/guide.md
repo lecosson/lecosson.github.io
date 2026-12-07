@@ -1,12 +1,17 @@
 <!--
   guide.md — подробное руководство пользователя (английская версия).
-  Русская версия: guide.ru.md — меняй оба файла вместе.
-  Названия кнопок и подписей пиши так же, как в интерфейсе (он на английском).
+  Переводы: guide.<код языка>.md — меняй все файлы вместе.
+  Названия кнопок, подписей и сообщений пиши так же, как в интерфейсе на этом
+  языке (см. src/shared/i18n/messages/<код языка>.json).
+  Строку «languages» ниже при публикации на сайте заменяет список языков
+  (см. publish-docs.mjs).
 -->
 
 # Green π: site.querySelectorAll — user guide
 
-*Русская версия: [guide.ru.md](guide.ru.md)* · *Short version: [quick-start.md](quick-start.md)*
+<select aria-label="Language" onchange="location.href = this.value"><option value="guide.html" selected>English</option><option value="guide.ru.html">Русский</option><option value="guide.es.html">Español</option><option value="guide.it.html">Italiano</option><option value="guide.de.html">Deutsch</option><option value="guide.fr.html">Français</option><option value="guide.pt.html">Português</option><option value="guide.pl.html">Polski</option><option value="guide.tr.html">Türkçe</option><option value="guide.id.html">Bahasa Indonesia</option><option value="guide.hi.html">हिन्दी</option><option value="guide.zh.html">简体中文</option><option value="guide.ko.html">한국어</option><option value="guide.ja.html">日本語</option><option value="guide.ar.html">العربية</option></select>
+
+*Short version: [quick-start.md](quick-start.md)*
 
 Green π is a Chrome extension that searches all pages of a site at once: by visible text, by HTML source, by CSS selector or by XPath.
 
@@ -39,6 +44,10 @@ Scan the site again when its content has changed: a new scan replaces the saved 
 
 Click the Green π icon in the Chrome toolbar. The side panel opens next to the page. If the icon is hidden, open the Extensions menu (the puzzle icon) and pin Green π.
 
+The extension speaks English by default. To change the language, press the gear button in the corner of the panel and choose it in the **Language** list.
+
+Is your language missing, or have you found a mistake in a translation? Suggestions for translating Green π into any other language are welcome: write to [lecosson@gmail.com](mailto:lecosson@gmail.com).
+
 The panel always works with the site of the active tab. Switch to another tab and the **Site** row changes with it.
 
 ## The panel at a glance
@@ -63,7 +72,7 @@ While a scan or a search is running, the controls are disabled. Only `clear log`
 1. Open any page of the site.
 2. Press **scan site**.
 
-The extension reads `https://your-site/sitemap.xml`, follows nested sitemaps and then downloads the pages one by one. The **Scanned** row shows the progress, for example `57 / 128`. The console shows every page and, at the end, `✅ Done: 128 / 128 page(s) saved`.
+The extension reads `https://your-site/sitemap.xml`, follows nested sitemaps and then downloads the pages one by one. The **Scanned** row shows the progress, for example `57 / 128`. The console shows every page and, at the end, `✅ Done, pages saved: 128 / 128`.
 
 Good to know:
 
@@ -140,7 +149,9 @@ Each line starts with the `✕ delete` button. It deletes the saved pages of tha
 
 The gear button in the corner of the panel opens the settings:
 
-- **Delay for scan every page (ms)** — the pause between pages during a scan. The default is 100. Increase it if the site is slow or starts refusing requests.
+- **Language** — the language of the panel, of the page menu items and of this guide when it is opened from the panel. English is the default.
+- **Pause between pages during a scan (ms)** — the pause between pages. The default is 100. Increase it if the site is slow or starts refusing requests.
+- **Notify when a scan is finished** — shows a system notification at the end of a scan. Chrome asks for your permission once, when you turn it on.
 - **Search history** — the `clear` button removes all remembered queries.
 - Links to this guide, to the Privacy policy and to the list of changes.
 
@@ -185,10 +196,10 @@ Details: [Privacy Policy](https://lecosson.github.io/001-green-pi-policy/). What
 | What you see | What to do |
 |--------------|------------|
 | `No scanned pages for this site, run the scan first.` | Press `scan site`, then search again. |
-| `❌ Failed to fetch: HTTP 404` right after the scan starts | The site has no `/sitemap.xml`. Such a site cannot be scanned yet. |
+| `❌ Failed to load: HTTP 404` right after the scan starts | The site has no `/sitemap.xml`. Such a site cannot be scanned yet. |
 | `Nothing to scan, previously saved pages are kept` | The sitemap has no pages. |
 | A page exists but is never found | It is not in the sitemap, or its content is added by JavaScript. |
 | The **Site** row is empty | The active tab is not a website (for example, a browser settings page). Open a page of the site. |
 | The query field is red | The selector, expression or pattern has a mistake: read the message under the field. |
 | `⚠ Busy: …` | Another operation is running. Wait for it or press `interrupt action`. |
-| Many `⚠ HTTP 429` lines during a scan | The site limits requests. Increase the delay in [Settings](#settings) and scan again. |
+| Many `⚠ HTTP 429` lines during a scan | The site limits requests. Increase the pause in [Settings](#settings) and scan again. |

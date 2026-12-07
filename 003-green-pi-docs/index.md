@@ -2,15 +2,17 @@
   quick-start.md — краткая документация (английская версия).
 
   Этот же файл расширение показывает в своей консоли при открытии панели
-  (см. src/frontend/utils/welcome.ts). Поэтому пиши просто: заголовки, абзацы,
+  (см. src/frontend/utils/welcome.ts), на языке, выбранном в настройках. Поэтому пиши просто: заголовки, абзацы,
   списки, ссылки и картинки из images/. Таблицы в консоли не поддерживаются,
   HTML-комментарии в неё не попадают.
-  Русская версия: quick-start.ru.md — меняй оба файла вместе.
+  Переводы: quick-start.<код языка>.md — меняй все файлы вместе.
+  Строку «languages» ниже при публикации на сайте заменяет список языков
+  (см. publish-docs.mjs).
 -->
 
 # Green π — search a whole site, not one page
 
-*Русская версия: [quick-start.ru.md](quick-start.ru.md)*
+<select aria-label="Language" onchange="location.href = this.value"><option value="quick-start.html" selected>English</option><option value="quick-start.ru.html">Русский</option><option value="quick-start.es.html">Español</option><option value="quick-start.it.html">Italiano</option><option value="quick-start.de.html">Deutsch</option><option value="quick-start.fr.html">Français</option><option value="quick-start.pt.html">Português</option><option value="quick-start.pl.html">Polski</option><option value="quick-start.tr.html">Türkçe</option><option value="quick-start.id.html">Bahasa Indonesia</option><option value="quick-start.hi.html">हिन्दी</option><option value="quick-start.zh.html">简体中文</option><option value="quick-start.ko.html">한국어</option><option value="quick-start.ja.html">日本語</option><option value="quick-start.ar.html">العربية</option></select>
 
 Which pages still mention the old price? Where is an image without `alt`? Which pages link to the page you are about to delete? Green π answers such questions in seconds.
 
@@ -31,6 +33,6 @@ Which pages still mention the old price? Where is an image without `alt`? Which 
 
 Or right-click a selected text, a link or an image on the page and search for it from the menu.
 
-Everything stays on your device: nothing is sent anywhere.
+Everything stays on your device: nothing is sent anywhere. The language of the extension is chosen in Settings (the gear button).
 
 Full guide: [guide.md](guide.md)

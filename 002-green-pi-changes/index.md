@@ -1,11 +1,20 @@
 # What's changed — Green π: site.querySelectorAll
 
 Changes of the extension by version, newest first.
-See also the [Privacy Policy](../001-green-pi-policy/) and the documentation: [Quick start](../003-green-pi-docs/) · [User guide](../003-green-pi-docs/guide.html) · [Руководство на русском](../003-green-pi-docs/guide.ru.html).
+See also the [Privacy Policy](../001-green-pi-policy/) and the documentation: [Quick start](../003-green-pi-docs/) · [User guide](../003-green-pi-docs/guide.html), both in 15 languages.
 
 ---
 
-## 1.3 — 2026-12-03
+## 1.3 — 2026-12-07
+
+**Languages**
+
+- The interface is available in 15 languages: English, Русский, Español, Italiano, Deutsch, Français, Português, Polski, Türkçe, Bahasa Indonesia, हिन्दी, 中文, 한국어, 日本語 and العربية. Choose the language in Settings; English is the default. Buttons, messages in the extension console, the items of the page context menu and the notification all follow the choice, and the Arabic interface is laid out right to left.
+- The quick start and the user guide are translated into the same languages. Every page of the documentation has a language list at the top; the guide link in Settings opens the guide in the chosen language. Suggestions for translating the extension into any other language are welcome: [lecosson@gmail.com](mailto:lecosson@gmail.com).
+
+**Notifications**
+
+- A new checkbox in Settings, "Notify when a scan is finished": ticking it asks Chrome for the optional `notifications` permission, unticking it gives the permission back. Before, there was no way to allow the notification from the interface.
 
 **Context menu**
 
@@ -18,7 +27,7 @@ See also the [Privacy Policy](../001-green-pi-policy/) and the documentation: [Q
 
 **Documentation**
 
-- A [quick start](../003-green-pi-docs/) and a detailed [user guide](../003-green-pi-docs/guide.html) with illustrations, in English and in Russian. The quick start, with its illustration, is shown as one message in the extension console when the panel opens; the guide is linked from Settings.
+- A [quick start](../003-green-pi-docs/) and a detailed [user guide](../003-green-pi-docs/guide.html) with illustrations. The quick start, with its illustration, is shown as one message in the extension console when the panel opens; the guide is linked from Settings.
 
 **Console**
 
@@ -31,6 +40,7 @@ See also the [Privacy Policy](../001-green-pi-policy/) and the documentation: [Q
 **Permissions**
 
 - `contextMenus` is added: it is needed for the items of the page context menu.
+- `tabs` and `activeTab` are removed: the access to sites, which the scan needs anyway, already lets the extension know the address of the current tab.
 
 **Privacy Policy**
 
