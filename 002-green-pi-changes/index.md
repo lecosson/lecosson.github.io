@@ -20,6 +20,10 @@ See also the [Privacy Policy](../001-green-pi-policy/) and the documentation: [Q
 
 - A [quick start](../003-green-pi-docs/) and a detailed [user guide](../003-green-pi-docs/guide.html) with illustrations, in English and in Russian. The quick start is shown in the extension console when the panel opens; the guide is linked from Settings.
 
+**Console**
+
+- A link in the extension console always opens in a new tab of the same window.
+
 **Appearance**
 
 - The side panel is dark in incognito windows, like the rest of the Chrome interface there. Before, it followed only the system theme.

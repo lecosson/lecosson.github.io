@@ -94,7 +94,7 @@ Details:
 - **text** and **source** ignore the letter case: `Price` finds `price` and `PRICE`. Regular expressions ignore the case too.
 - **The query is checked as you type.** A wrong CSS selector, XPath expression or regular expression is highlighted in red with an explanation, and the search does not start.
 - **The query stays in the field when you change the type.** Typed a text and want to look for it in the source? Just switch the type.
-- **Every found page is one line in the console**: the link, the title and the number of matches in brackets. After a **text** search the link scrolls the opened page to the found words.
+- **Every found page is one line in the console**: the link, the title and the number of matches in brackets. A click on the link opens the page in a new tab. After a **text** search the link scrolls the opened page to the found words.
 - **Keep the panel open while searching.** Closing it stops the search.
 
 ### Search history
