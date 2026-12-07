@@ -19,6 +19,7 @@ See also the [Privacy Policy](../001-green-pi-policy/) and the documentation: [Q
 **SEO audit**
 
 - A new button, "SEO audit", checks all scanned pages of the current site for twelve common problems at once: a missing or too long title, a missing meta description, no H1 heading or several of them, noindex, a missing canonical link, page language or viewport meta tag, images without alt text, links without text and resources loaded over `http://`. The console shows the number of pages for every problem; the "show pages" button in a line runs the usual search for it, so the pages can be opened, copied or exported. Nothing is downloaded: the audit reads the pages saved by the last scan.
+- Settings and the end of the audit summary link to the new page of [paid services](../004-green-pi-services/): a full site audit, custom checks and features.
 
 **Search**
 

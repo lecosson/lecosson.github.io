@@ -17,4 +17,4 @@ Everything is stored on your device: no account, no analytics, no advertising. T
 
 ## Work with me
 
-Need a new feature, a custom report or an audit of your site? Paid work, sponsorship and partnership offers are welcome: <lecosson@gmail.com>.
+Need a new feature, a custom report or an audit of your site? See the [paid services](004-green-pi-services/). Sponsorship and partnership offers are welcome too: <lecosson@gmail.com>.
