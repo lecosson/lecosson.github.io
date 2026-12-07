@@ -4,6 +4,8 @@
 
 <select aria-label="Language" onchange="location.href = this.value"><option value="quick-start.html">English</option><option value="quick-start.ru.html">Русский</option><option value="quick-start.es.html">Español</option><option value="quick-start.it.html">Italiano</option><option value="quick-start.de.html">Deutsch</option><option value="quick-start.fr.html">Français</option><option value="quick-start.pt.html">Português</option><option value="quick-start.pl.html">Polski</option><option value="quick-start.tr.html">Türkçe</option><option value="quick-start.id.html">Bahasa Indonesia</option><option value="quick-start.hi.html">हिन्दी</option><option value="quick-start.zh.html">简体中文</option><option value="quick-start.ko.html" selected>한국어</option><option value="quick-start.ja.html">日本語</option><option value="quick-start.ar.html">العربية</option></select>
 
+*Green π 1.4*
+
 예전 가격이 아직 남아 있는 페이지는 어디일까요? `alt`가 없는 이미지는 어디에 있을까요? 곧 삭제할 페이지로 연결되는 페이지는 무엇일까요? Green π는 이런 질문에 몇 초 만에 답해 줍니다.
 
 ![한 번 스캔하고 원하는 만큼 검색하세요](images/how-it-works.svg)

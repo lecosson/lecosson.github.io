@@ -4,6 +4,8 @@
 
 <select aria-label="Language" onchange="location.href = this.value"><option value="quick-start.html">English</option><option value="quick-start.ru.html">Русский</option><option value="quick-start.es.html">Español</option><option value="quick-start.it.html">Italiano</option><option value="quick-start.de.html">Deutsch</option><option value="quick-start.fr.html">Français</option><option value="quick-start.pt.html">Português</option><option value="quick-start.pl.html">Polski</option><option value="quick-start.tr.html">Türkçe</option><option value="quick-start.id.html">Bahasa Indonesia</option><option value="quick-start.hi.html">हिन्दी</option><option value="quick-start.zh.html" selected>简体中文</option><option value="quick-start.ko.html">한국어</option><option value="quick-start.ja.html">日本語</option><option value="quick-start.ar.html">العربية</option></select>
 
+*Green π 1.4*
+
 哪些页面还写着旧价格？哪张图片没有 `alt`？哪些页面链接到了你正要删除的页面？这类问题，Green π 几秒钟就能给出答案。
 
 ![扫描一次，想搜多少次都可以](images/how-it-works.svg)
