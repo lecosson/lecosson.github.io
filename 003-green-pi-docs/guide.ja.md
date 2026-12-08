@@ -2,7 +2,7 @@
 
 # Green π: site.querySelectorAll — ユーザーガイド
 
-<select aria-label="Language" onchange="location.href = this.value"><option value="guide.html">English</option><option value="guide.ru.html">Русский</option><option value="guide.es.html">Español</option><option value="guide.it.html">Italiano</option><option value="guide.de.html">Deutsch</option><option value="guide.fr.html">Français</option><option value="guide.pt.html">Português</option><option value="guide.pl.html">Polski</option><option value="guide.tr.html">Türkçe</option><option value="guide.id.html">Bahasa Indonesia</option><option value="guide.hi.html">हिन्दी</option><option value="guide.zh.html">简体中文</option><option value="guide.ko.html">한국어</option><option value="guide.ja.html" selected>日本語</option><option value="guide.ar.html">العربية</option></select>
+<select aria-label="Language" onchange="location.href = this.value"><option value="guide.html">English</option><option value="guide.de.html">Deutsch</option><option value="guide.es.html">Español</option><option value="guide.fr.html">Français</option><option value="guide.it.html">Italiano</option><option value="guide.pl.html">Polski</option><option value="guide.ru.html">Русский</option><option value="guide.uk.html">Українська</option><option value="guide.be.html">Беларуская</option><option value="guide.pt.html">Português</option><option value="guide.tr.html">Türkçe</option><option value="guide.id.html">Bahasa Indonesia</option><option value="guide.hi.html">हिन्दी</option><option value="guide.zh.html">简体中文</option><option value="guide.ko.html">한국어</option><option value="guide.ja.html" selected>日本語</option><option value="guide.ar.html">العربية</option><option value="guide.he.html">עברית</option></select>
 
 *図は英語の画面で示しています。*
 
@@ -163,6 +163,7 @@ Chrome のツールバーにある Green π アイコンをクリックすると
 - **言語** — パネル、ページのメニュー項目、パネルから開いたこのガイドの言語です。初期設定は英語です。
 - **スキャン時のページ間の待ち時間（ミリ秒）** — ページとページの間の待ち時間です。初期値は 100 です。サイトが遅いときや、リクエストを拒否されるようになったときは、大きくしてください。
 - **スキャン完了時に通知する** — スキャンが終わるとシステム通知を表示します。オンにするとき、Chrome が一度だけ許可を求めます。
+- **ウェルカムメッセージを表示しない** — パネルを開いたときに、クイックスタートがコンソールに表示されなくなります。クイックスタートの下にある **今後このメッセージを表示しない** ボタンでも同じことができます。
 - **検索履歴** — `消去` ボタンで、記憶している検索内容をすべて削除します。
 - このガイド、プライバシーポリシー、更新情報へのリンク。
 

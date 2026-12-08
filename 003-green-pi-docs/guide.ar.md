@@ -2,7 +2,7 @@
 
 # Green π: site.querySelectorAll — دليل المستخدم
 
-<select aria-label="Language" onchange="location.href = this.value"><option value="guide.html">English</option><option value="guide.ru.html">Русский</option><option value="guide.es.html">Español</option><option value="guide.it.html">Italiano</option><option value="guide.de.html">Deutsch</option><option value="guide.fr.html">Français</option><option value="guide.pt.html">Português</option><option value="guide.pl.html">Polski</option><option value="guide.tr.html">Türkçe</option><option value="guide.id.html">Bahasa Indonesia</option><option value="guide.hi.html">हिन्दी</option><option value="guide.zh.html">简体中文</option><option value="guide.ko.html">한국어</option><option value="guide.ja.html">日本語</option><option value="guide.ar.html" selected>العربية</option></select>
+<select aria-label="Language" onchange="location.href = this.value"><option value="guide.html">English</option><option value="guide.de.html">Deutsch</option><option value="guide.es.html">Español</option><option value="guide.fr.html">Français</option><option value="guide.it.html">Italiano</option><option value="guide.pl.html">Polski</option><option value="guide.ru.html">Русский</option><option value="guide.uk.html">Українська</option><option value="guide.be.html">Беларуская</option><option value="guide.pt.html">Português</option><option value="guide.tr.html">Türkçe</option><option value="guide.id.html">Bahasa Indonesia</option><option value="guide.hi.html">हिन्दी</option><option value="guide.zh.html">简体中文</option><option value="guide.ko.html">한국어</option><option value="guide.ja.html">日本語</option><option value="guide.ar.html" selected>العربية</option><option value="guide.he.html">עברית</option></select>
 <style>body { direction: rtl; }</style>
 
 *تعرض الصور التوضيحية الواجهة باللغة الإنجليزية.*
@@ -164,6 +164,7 @@ Green π إضافة لمتصفح Chrome تبحث في جميع صفحات الم
 - **اللغة** — لغة اللوحة وعناصر قائمة الصفحة وهذا الدليل عند فتحه من اللوحة. الإنجليزية هي اللغة الافتراضية.
 - **المهلة بين الصفحات أثناء الفحص (مللي ثانية)** — مدة التوقف بين صفحة وأخرى. القيمة الافتراضية 100. زِدها إذا كان الموقع بطيئًا أو بدأ يرفض الطلبات.
 - **إشعار عند انتهاء الفحص** — يعرض إشعارًا من النظام في نهاية الفحص. يطلب Chrome إذنك مرة واحدة عند تفعيل هذا الخيار.
+- **إخفاء رسالة الترحيب** — لن يُعرض دليل البدء السريع في السجل عند فتح اللوحة. والزر **عدم إظهار هذه الرسالة مرة أخرى** أسفل دليل البدء السريع يفعل الشيء نفسه.
 - **سجل البحث** — الزر `مسح` يزيل كل الاستعلامات المحفوظة.
 - روابط إلى هذا الدليل، وإلى سياسة الخصوصية، وإلى قائمة التغييرات.
 

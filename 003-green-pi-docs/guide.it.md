@@ -2,7 +2,7 @@
 
 # Green π: site.querySelectorAll — guida per l'utente
 
-<select aria-label="Language" onchange="location.href = this.value"><option value="guide.html">English</option><option value="guide.ru.html">Русский</option><option value="guide.es.html">Español</option><option value="guide.it.html" selected>Italiano</option><option value="guide.de.html">Deutsch</option><option value="guide.fr.html">Français</option><option value="guide.pt.html">Português</option><option value="guide.pl.html">Polski</option><option value="guide.tr.html">Türkçe</option><option value="guide.id.html">Bahasa Indonesia</option><option value="guide.hi.html">हिन्दी</option><option value="guide.zh.html">简体中文</option><option value="guide.ko.html">한국어</option><option value="guide.ja.html">日本語</option><option value="guide.ar.html">العربية</option></select>
+<select aria-label="Language" onchange="location.href = this.value"><option value="guide.html">English</option><option value="guide.de.html">Deutsch</option><option value="guide.es.html">Español</option><option value="guide.fr.html">Français</option><option value="guide.it.html" selected>Italiano</option><option value="guide.pl.html">Polski</option><option value="guide.ru.html">Русский</option><option value="guide.uk.html">Українська</option><option value="guide.be.html">Беларуская</option><option value="guide.pt.html">Português</option><option value="guide.tr.html">Türkçe</option><option value="guide.id.html">Bahasa Indonesia</option><option value="guide.hi.html">हिन्दी</option><option value="guide.zh.html">简体中文</option><option value="guide.ko.html">한국어</option><option value="guide.ja.html">日本語</option><option value="guide.ar.html">العربية</option><option value="guide.he.html">עברית</option></select>
 
 *Le illustrazioni mostrano l'interfaccia in inglese.*
 
@@ -163,6 +163,7 @@ Il pulsante con l'ingranaggio nell'angolo del pannello apre le impostazioni:
 - **Lingua** — la lingua del pannello, delle voci del menu della pagina e di questa guida quando viene aperta dal pannello. La lingua predefinita è l'inglese.
 - **Pausa tra le pagine durante la scansione (ms)** — la pausa tra una pagina e l'altra. Il valore predefinito è 100. Aumentalo se il sito è lento o inizia a rifiutare le richieste.
 - **Avvisa al termine della scansione** — mostra una notifica di sistema alla fine della scansione. Chrome ti chiede l'autorizzazione una sola volta, quando attivi l'opzione.
+- **Nascondi il messaggio di benvenuto** — la guida rapida non viene più mostrata nella console all'apertura del pannello. Lo stesso fa il pulsante **Non mostrare più questo messaggio** sotto la guida rapida.
 - **Cronologia delle ricerche** — il pulsante `Cancella` rimuove tutte le query memorizzate.
 - I link a questa guida, all'Informativa sulla privacy e all'elenco delle novità.
 

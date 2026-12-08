@@ -2,7 +2,7 @@
 
 # Green π: site.querySelectorAll — 사용 설명서
 
-<select aria-label="Language" onchange="location.href = this.value"><option value="guide.html">English</option><option value="guide.ru.html">Русский</option><option value="guide.es.html">Español</option><option value="guide.it.html">Italiano</option><option value="guide.de.html">Deutsch</option><option value="guide.fr.html">Français</option><option value="guide.pt.html">Português</option><option value="guide.pl.html">Polski</option><option value="guide.tr.html">Türkçe</option><option value="guide.id.html">Bahasa Indonesia</option><option value="guide.hi.html">हिन्दी</option><option value="guide.zh.html">简体中文</option><option value="guide.ko.html" selected>한국어</option><option value="guide.ja.html">日本語</option><option value="guide.ar.html">العربية</option></select>
+<select aria-label="Language" onchange="location.href = this.value"><option value="guide.html">English</option><option value="guide.de.html">Deutsch</option><option value="guide.es.html">Español</option><option value="guide.fr.html">Français</option><option value="guide.it.html">Italiano</option><option value="guide.pl.html">Polski</option><option value="guide.ru.html">Русский</option><option value="guide.uk.html">Українська</option><option value="guide.be.html">Беларуская</option><option value="guide.pt.html">Português</option><option value="guide.tr.html">Türkçe</option><option value="guide.id.html">Bahasa Indonesia</option><option value="guide.hi.html">हिन्दी</option><option value="guide.zh.html">简体中文</option><option value="guide.ko.html" selected>한국어</option><option value="guide.ja.html">日本語</option><option value="guide.ar.html">العربية</option><option value="guide.he.html">עברית</option></select>
 
 *그림에는 영어 인터페이스가 나와 있습니다.*
 
@@ -163,6 +163,7 @@ Chrome 도구 모음에서 Green π 아이콘을 클릭하세요. 페이지 옆�
 - **언어** — 패널, 페이지 메뉴 항목, 그리고 패널에서 여는 이 설명서의 언어입니다. 기본값은 영어입니다.
 - **스캔 시 페이지 간 대기 시간(ms)** — 페이지 사이에 쉬는 시간입니다. 기본값은 100입니다. 사이트가 느리거나 요청을 거부하기 시작하면 값을 늘리세요.
 - **스캔이 끝나면 알림** — 스캔이 끝났을 때 시스템 알림을 보여 줍니다. 이 옵션을 켤 때 Chrome이 권한을 한 번 묻습니다.
+- **환영 메시지 숨기기** — 패널을 열 때 빠른 시작 안내가 더 이상 콘솔에 표시되지 않습니다. 빠른 시작 안내 아래의 **이 메시지 다시 표시하지 않기** 버튼도 같은 일을 합니다.
 - **검색 기록** — `지우기` 버튼으로 기억해 둔 검색어를 모두 지웁니다.
 - 이 설명서, 개인정보처리방침, 변경 사항 목록으로 가는 링크.
 

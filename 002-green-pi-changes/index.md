@@ -1,7 +1,20 @@
 # What's changed — Green π: site.querySelectorAll
 
 Changes of the extension by version, newest first.
-See also the [Privacy Policy](../001-green-pi-policy/) and the documentation: [Quick start](../003-green-pi-docs/) · [User guide](../003-green-pi-docs/guide.html), both in 15 languages.
+See also the [Privacy Policy](../001-green-pi-policy/) and the documentation: [Quick start](../003-green-pi-docs/) · [User guide](../003-green-pi-docs/guide.html), both in 18 languages.
+
+---
+
+## 1.5 — not released yet
+
+**Languages**
+
+- Three new languages: Українська, Беларуская and עברית — the interface, the quick start and the user guide. The Hebrew interface is laid out right to left. There are 18 languages now.
+- The language list in Settings and on the documentation pages starts with English, Deutsch, Español, Français, Italiano and Polski.
+
+**Welcome message**
+
+- The quick start in the extension console can be turned off: press the button "Don't show this message again" under it, or tick "Hide the welcome message" in Settings. Untick the setting to get it back.
 
 ---
 

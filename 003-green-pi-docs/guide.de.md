@@ -2,7 +2,7 @@
 
 # Green π: site.querySelectorAll — Anleitung
 
-<select aria-label="Language" onchange="location.href = this.value"><option value="guide.html">English</option><option value="guide.ru.html">Русский</option><option value="guide.es.html">Español</option><option value="guide.it.html">Italiano</option><option value="guide.de.html" selected>Deutsch</option><option value="guide.fr.html">Français</option><option value="guide.pt.html">Português</option><option value="guide.pl.html">Polski</option><option value="guide.tr.html">Türkçe</option><option value="guide.id.html">Bahasa Indonesia</option><option value="guide.hi.html">हिन्दी</option><option value="guide.zh.html">简体中文</option><option value="guide.ko.html">한국어</option><option value="guide.ja.html">日本語</option><option value="guide.ar.html">العربية</option></select>
+<select aria-label="Language" onchange="location.href = this.value"><option value="guide.html">English</option><option value="guide.de.html" selected>Deutsch</option><option value="guide.es.html">Español</option><option value="guide.fr.html">Français</option><option value="guide.it.html">Italiano</option><option value="guide.pl.html">Polski</option><option value="guide.ru.html">Русский</option><option value="guide.uk.html">Українська</option><option value="guide.be.html">Беларуская</option><option value="guide.pt.html">Português</option><option value="guide.tr.html">Türkçe</option><option value="guide.id.html">Bahasa Indonesia</option><option value="guide.hi.html">हिन्दी</option><option value="guide.zh.html">简体中文</option><option value="guide.ko.html">한국어</option><option value="guide.ja.html">日本語</option><option value="guide.ar.html">العربية</option><option value="guide.he.html">עברית</option></select>
 
 *Die Abbildungen zeigen die englische Oberfläche.*
 
@@ -163,6 +163,7 @@ Die Zahnrad-Schaltfläche in der Ecke der Seitenleiste öffnet die Einstellungen
 - **Sprache** — die Sprache der Seitenleiste, der Einträge im Kontextmenü und dieser Anleitung, wenn sie aus der Seitenleiste geöffnet wird. Standard ist Englisch.
 - **Pause zwischen den Seiten beim Scan (ms)** — die Pause zwischen zwei Seiten. Standard ist 100. Erhöhen Sie den Wert, wenn die Website langsam ist oder Anfragen ablehnt.
 - **Nach Abschluss des Scans benachrichtigen** — zeigt am Ende eines Scans eine Systembenachrichtigung. Chrome fragt einmal nach Ihrer Erlaubnis, wenn Sie die Option einschalten.
+- **Willkommensnachricht ausblenden** — die Kurzanleitung wird beim Öffnen der Seitenleiste nicht mehr in der Konsole ausgegeben. Dasselbe bewirkt die Schaltfläche **Diese Nachricht nicht mehr anzeigen** unter der Kurzanleitung.
 - **Suchverlauf** — die Schaltfläche `leeren` entfernt alle gemerkten Anfragen.
 - Links zu dieser Anleitung, zur Datenschutzerklärung und zur Liste der Änderungen.
 

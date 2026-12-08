@@ -2,7 +2,7 @@
 
 # Green π: site.querySelectorAll — guía del usuario
 
-<select aria-label="Language" onchange="location.href = this.value"><option value="guide.html">English</option><option value="guide.ru.html">Русский</option><option value="guide.es.html" selected>Español</option><option value="guide.it.html">Italiano</option><option value="guide.de.html">Deutsch</option><option value="guide.fr.html">Français</option><option value="guide.pt.html">Português</option><option value="guide.pl.html">Polski</option><option value="guide.tr.html">Türkçe</option><option value="guide.id.html">Bahasa Indonesia</option><option value="guide.hi.html">हिन्दी</option><option value="guide.zh.html">简体中文</option><option value="guide.ko.html">한국어</option><option value="guide.ja.html">日本語</option><option value="guide.ar.html">العربية</option></select>
+<select aria-label="Language" onchange="location.href = this.value"><option value="guide.html">English</option><option value="guide.de.html">Deutsch</option><option value="guide.es.html" selected>Español</option><option value="guide.fr.html">Français</option><option value="guide.it.html">Italiano</option><option value="guide.pl.html">Polski</option><option value="guide.ru.html">Русский</option><option value="guide.uk.html">Українська</option><option value="guide.be.html">Беларуская</option><option value="guide.pt.html">Português</option><option value="guide.tr.html">Türkçe</option><option value="guide.id.html">Bahasa Indonesia</option><option value="guide.hi.html">हिन्दी</option><option value="guide.zh.html">简体中文</option><option value="guide.ko.html">한국어</option><option value="guide.ja.html">日本語</option><option value="guide.ar.html">العربية</option><option value="guide.he.html">עברית</option></select>
 
 *Las ilustraciones muestran la interfaz en inglés.*
 
@@ -163,6 +163,7 @@ El botón del engranaje en la esquina del panel abre los ajustes:
 - **Idioma**: el idioma del panel, de las opciones del menú de la página y de esta guía cuando se abre desde el panel. El predeterminado es el inglés.
 - **Pausa entre páginas durante el escaneo (ms)**: la pausa entre páginas. El valor predeterminado es 100. Auméntalo si el sitio es lento o empieza a rechazar solicitudes.
 - **Avisar cuando termine el escaneo**: muestra una notificación del sistema al final del escaneo. Chrome te pide permiso una sola vez, al activar la opción.
+- **Ocultar el mensaje de bienvenida**: la guía rápida deja de mostrarse en la consola al abrir el panel. Lo mismo hace el botón **No volver a mostrar este mensaje**, situado debajo de la guía rápida.
 - **Historial de búsqueda**: el botón `Borrar` elimina todas las consultas recordadas.
 - Enlaces a esta guía, a la Política de privacidad y a la lista de cambios.
 

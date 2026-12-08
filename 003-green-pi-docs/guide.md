@@ -9,7 +9,7 @@
 
 # Green π: site.querySelectorAll — user guide
 
-<select aria-label="Language" onchange="location.href = this.value"><option value="guide.html" selected>English</option><option value="guide.ru.html">Русский</option><option value="guide.es.html">Español</option><option value="guide.it.html">Italiano</option><option value="guide.de.html">Deutsch</option><option value="guide.fr.html">Français</option><option value="guide.pt.html">Português</option><option value="guide.pl.html">Polski</option><option value="guide.tr.html">Türkçe</option><option value="guide.id.html">Bahasa Indonesia</option><option value="guide.hi.html">हिन्दी</option><option value="guide.zh.html">简体中文</option><option value="guide.ko.html">한국어</option><option value="guide.ja.html">日本語</option><option value="guide.ar.html">العربية</option></select>
+<select aria-label="Language" onchange="location.href = this.value"><option value="guide.html" selected>English</option><option value="guide.de.html">Deutsch</option><option value="guide.es.html">Español</option><option value="guide.fr.html">Français</option><option value="guide.it.html">Italiano</option><option value="guide.pl.html">Polski</option><option value="guide.ru.html">Русский</option><option value="guide.uk.html">Українська</option><option value="guide.be.html">Беларуская</option><option value="guide.pt.html">Português</option><option value="guide.tr.html">Türkçe</option><option value="guide.id.html">Bahasa Indonesia</option><option value="guide.hi.html">हिन्दी</option><option value="guide.zh.html">简体中文</option><option value="guide.ko.html">한국어</option><option value="guide.ja.html">日本語</option><option value="guide.ar.html">العربية</option><option value="guide.he.html">עברית</option></select>
 
 *Short version: [quick-start.md](quick-start.md)*
 
@@ -168,6 +168,7 @@ The gear button in the corner of the panel opens the settings:
 - **Language** — the language of the panel, of the page menu items and of this guide when it is opened from the panel. English is the default.
 - **Pause between pages during a scan (ms)** — the pause between pages. The default is 100. Increase it if the site is slow or starts refusing requests.
 - **Notify when a scan is finished** — shows a system notification at the end of a scan. Chrome asks for your permission once, when you turn it on.
+- **Hide the welcome message** — the quick start is no longer printed to the console when the panel opens. The same is done by the button **Don't show this message again** under the quick start.
 - **Search history** — the `clear` button removes all remembered queries.
 - Links to this guide, to the Privacy policy and to the list of changes.
 

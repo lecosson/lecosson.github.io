@@ -2,7 +2,7 @@
 
 # Green π: site.querySelectorAll — przewodnik użytkownika
 
-<select aria-label="Language" onchange="location.href = this.value"><option value="guide.html">English</option><option value="guide.ru.html">Русский</option><option value="guide.es.html">Español</option><option value="guide.it.html">Italiano</option><option value="guide.de.html">Deutsch</option><option value="guide.fr.html">Français</option><option value="guide.pt.html">Português</option><option value="guide.pl.html" selected>Polski</option><option value="guide.tr.html">Türkçe</option><option value="guide.id.html">Bahasa Indonesia</option><option value="guide.hi.html">हिन्दी</option><option value="guide.zh.html">简体中文</option><option value="guide.ko.html">한국어</option><option value="guide.ja.html">日本語</option><option value="guide.ar.html">العربية</option></select>
+<select aria-label="Language" onchange="location.href = this.value"><option value="guide.html">English</option><option value="guide.de.html">Deutsch</option><option value="guide.es.html">Español</option><option value="guide.fr.html">Français</option><option value="guide.it.html">Italiano</option><option value="guide.pl.html" selected>Polski</option><option value="guide.ru.html">Русский</option><option value="guide.uk.html">Українська</option><option value="guide.be.html">Беларуская</option><option value="guide.pt.html">Português</option><option value="guide.tr.html">Türkçe</option><option value="guide.id.html">Bahasa Indonesia</option><option value="guide.hi.html">हिन्दी</option><option value="guide.zh.html">简体中文</option><option value="guide.ko.html">한국어</option><option value="guide.ja.html">日本語</option><option value="guide.ar.html">العربية</option><option value="guide.he.html">עברית</option></select>
 
 *Ilustracje pokazują interfejs w języku angielskim.*
 
@@ -163,6 +163,7 @@ Przycisk z kołem zębatym w rogu panelu otwiera ustawienia:
 - **Język** — język panelu, pozycji menu strony i tego przewodnika, gdy otwierasz go z panelu. Domyślnie jest to angielski.
 - **Przerwa między stronami podczas skanowania (ms)** — przerwa między stronami. Domyślnie 100. Zwiększ ją, jeśli witryna działa wolno albo zaczyna odrzucać żądania.
 - **Powiadom o zakończeniu skanowania** — pokazuje powiadomienie systemowe po zakończeniu skanowania. Chrome jeden raz poprosi o zgodę, gdy włączysz tę opcję.
+- **Ukryj wiadomość powitalną** — skrócony przewodnik nie jest już wypisywany w konsoli po otwarciu panelu. To samo robi przycisk **Nie pokazuj więcej tej wiadomości** pod skróconym przewodnikiem.
 - **Historia wyszukiwania** — przycisk `wyczyść` usuwa wszystkie zapamiętane zapytania.
 - Linki do tego przewodnika, do polityki prywatności i do listy zmian.
 

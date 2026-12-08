@@ -2,7 +2,7 @@
 
 # Green π: site.querySelectorAll — guia do usuário
 
-<select aria-label="Language" onchange="location.href = this.value"><option value="guide.html">English</option><option value="guide.ru.html">Русский</option><option value="guide.es.html">Español</option><option value="guide.it.html">Italiano</option><option value="guide.de.html">Deutsch</option><option value="guide.fr.html">Français</option><option value="guide.pt.html" selected>Português</option><option value="guide.pl.html">Polski</option><option value="guide.tr.html">Türkçe</option><option value="guide.id.html">Bahasa Indonesia</option><option value="guide.hi.html">हिन्दी</option><option value="guide.zh.html">简体中文</option><option value="guide.ko.html">한국어</option><option value="guide.ja.html">日本語</option><option value="guide.ar.html">العربية</option></select>
+<select aria-label="Language" onchange="location.href = this.value"><option value="guide.html">English</option><option value="guide.de.html">Deutsch</option><option value="guide.es.html">Español</option><option value="guide.fr.html">Français</option><option value="guide.it.html">Italiano</option><option value="guide.pl.html">Polski</option><option value="guide.ru.html">Русский</option><option value="guide.uk.html">Українська</option><option value="guide.be.html">Беларуская</option><option value="guide.pt.html" selected>Português</option><option value="guide.tr.html">Türkçe</option><option value="guide.id.html">Bahasa Indonesia</option><option value="guide.hi.html">हिन्दी</option><option value="guide.zh.html">简体中文</option><option value="guide.ko.html">한국어</option><option value="guide.ja.html">日本語</option><option value="guide.ar.html">العربية</option><option value="guide.he.html">עברית</option></select>
 
 *As ilustrações mostram a interface em inglês.*
 
@@ -163,6 +163,7 @@ O botão da engrenagem no canto do painel abre as configurações:
 - **Idioma**: o idioma do painel, dos itens do menu da página e deste guia quando ele é aberto pelo painel. O padrão é o inglês.
 - **Pausa entre páginas durante o escaneamento (ms)**: a pausa entre as páginas. O padrão é 100. Aumente esse valor se o site for lento ou começar a recusar requisições.
 - **Avisar quando o escaneamento terminar**: mostra uma notificação do sistema ao final do escaneamento. O Chrome pede sua permissão uma única vez, quando você ativa a opção.
+- **Ocultar a mensagem de boas-vindas**: o guia rápido deixa de ser exibido no console quando o painel é aberto. O botão **Não mostrar esta mensagem novamente**, abaixo do guia rápido, faz o mesmo.
 - **Histórico de buscas**: o botão `Limpar` remove todas as consultas memorizadas.
 - Links para este guia, para a Política de privacidade e para a lista de mudanças.
 

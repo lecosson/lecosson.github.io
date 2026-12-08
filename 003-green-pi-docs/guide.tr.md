@@ -2,7 +2,7 @@
 
 # Green π: site.querySelectorAll — kullanım kılavuzu
 
-<select aria-label="Language" onchange="location.href = this.value"><option value="guide.html">English</option><option value="guide.ru.html">Русский</option><option value="guide.es.html">Español</option><option value="guide.it.html">Italiano</option><option value="guide.de.html">Deutsch</option><option value="guide.fr.html">Français</option><option value="guide.pt.html">Português</option><option value="guide.pl.html">Polski</option><option value="guide.tr.html" selected>Türkçe</option><option value="guide.id.html">Bahasa Indonesia</option><option value="guide.hi.html">हिन्दी</option><option value="guide.zh.html">简体中文</option><option value="guide.ko.html">한국어</option><option value="guide.ja.html">日本語</option><option value="guide.ar.html">العربية</option></select>
+<select aria-label="Language" onchange="location.href = this.value"><option value="guide.html">English</option><option value="guide.de.html">Deutsch</option><option value="guide.es.html">Español</option><option value="guide.fr.html">Français</option><option value="guide.it.html">Italiano</option><option value="guide.pl.html">Polski</option><option value="guide.ru.html">Русский</option><option value="guide.uk.html">Українська</option><option value="guide.be.html">Беларуская</option><option value="guide.pt.html">Português</option><option value="guide.tr.html" selected>Türkçe</option><option value="guide.id.html">Bahasa Indonesia</option><option value="guide.hi.html">हिन्दी</option><option value="guide.zh.html">简体中文</option><option value="guide.ko.html">한국어</option><option value="guide.ja.html">日本語</option><option value="guide.ar.html">العربية</option><option value="guide.he.html">עברית</option></select>
 
 *Görsellerde arayüzün İngilizce sürümü gösterilmektedir.*
 
@@ -163,6 +163,7 @@ Panelin köşesindeki dişli düğmesi ayarları açar:
 - **Dil** — panelin, sayfa menüsündeki öğelerin ve panelden açıldığında bu kılavuzun dili. Varsayılan dil İngilizcedir.
 - **Taramada sayfalar arası bekleme (ms)** — sayfalar arasındaki bekleme süresi. Varsayılan değer 100'dür. Site yavaşsa veya istekleri reddetmeye başlarsa bu değeri artırın.
 - **Tarama bitince bildir** — tarama bittiğinde bir sistem bildirimi gösterir. Chrome, bu ayarı açtığınızda bir kez izninizi ister.
+- **Karşılama mesajını gizle** — panel açıldığında hızlı başlangıç metni artık konsola yazdırılmaz. Hızlı başlangıç metninin altındaki **Bu mesajı bir daha gösterme** düğmesi de aynı işi yapar.
 - **Arama geçmişi** — `temizle` düğmesi hatırlanan bütün sorguları kaldırır.
 - Bu kılavuzun, Gizlilik politikasının ve değişiklik listesinin bağlantıları.
 

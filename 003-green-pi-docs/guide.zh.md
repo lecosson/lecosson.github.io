@@ -2,7 +2,7 @@
 
 # Green π: site.querySelectorAll — 使用指南
 
-<select aria-label="Language" onchange="location.href = this.value"><option value="guide.html">English</option><option value="guide.ru.html">Русский</option><option value="guide.es.html">Español</option><option value="guide.it.html">Italiano</option><option value="guide.de.html">Deutsch</option><option value="guide.fr.html">Français</option><option value="guide.pt.html">Português</option><option value="guide.pl.html">Polski</option><option value="guide.tr.html">Türkçe</option><option value="guide.id.html">Bahasa Indonesia</option><option value="guide.hi.html">हिन्दी</option><option value="guide.zh.html" selected>简体中文</option><option value="guide.ko.html">한국어</option><option value="guide.ja.html">日本語</option><option value="guide.ar.html">العربية</option></select>
+<select aria-label="Language" onchange="location.href = this.value"><option value="guide.html">English</option><option value="guide.de.html">Deutsch</option><option value="guide.es.html">Español</option><option value="guide.fr.html">Français</option><option value="guide.it.html">Italiano</option><option value="guide.pl.html">Polski</option><option value="guide.ru.html">Русский</option><option value="guide.uk.html">Українська</option><option value="guide.be.html">Беларуская</option><option value="guide.pt.html">Português</option><option value="guide.tr.html">Türkçe</option><option value="guide.id.html">Bahasa Indonesia</option><option value="guide.hi.html">हिन्दी</option><option value="guide.zh.html" selected>简体中文</option><option value="guide.ko.html">한국어</option><option value="guide.ja.html">日本語</option><option value="guide.ar.html">العربية</option><option value="guide.he.html">עברית</option></select>
 
 *插图中显示的是英文界面。*
 
@@ -163,6 +163,7 @@ Green π 是一款 Chrome 扩展程序，可以一次搜索网站的所有页面
 - **语言** — 面板、页面菜单项以及从面板打开的本指南所用的语言。默认是英语。
 - **扫描时页面之间的间隔（毫秒）** — 页面之间的停顿。默认值是 100。如果网站较慢或开始拒绝请求，请把它调大。
 - **扫描完成时通知** — 扫描结束时显示系统通知。开启时 Chrome 会请求一次你的许可。
+- **隐藏欢迎信息** — 打开面板时不再在控制台中显示快速入门。快速入门下方的 **不再显示此信息** 按钮作用相同。
 - **搜索历史** — `清除` 按钮会删除所有记住的查询。
 - 指向本指南、隐私政策和更新内容列表的链接。
 

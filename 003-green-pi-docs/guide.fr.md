@@ -2,7 +2,7 @@
 
 # Green π: site.querySelectorAll — guide d'utilisation
 
-<select aria-label="Language" onchange="location.href = this.value"><option value="guide.html">English</option><option value="guide.ru.html">Русский</option><option value="guide.es.html">Español</option><option value="guide.it.html">Italiano</option><option value="guide.de.html">Deutsch</option><option value="guide.fr.html" selected>Français</option><option value="guide.pt.html">Português</option><option value="guide.pl.html">Polski</option><option value="guide.tr.html">Türkçe</option><option value="guide.id.html">Bahasa Indonesia</option><option value="guide.hi.html">हिन्दी</option><option value="guide.zh.html">简体中文</option><option value="guide.ko.html">한국어</option><option value="guide.ja.html">日本語</option><option value="guide.ar.html">العربية</option></select>
+<select aria-label="Language" onchange="location.href = this.value"><option value="guide.html">English</option><option value="guide.de.html">Deutsch</option><option value="guide.es.html">Español</option><option value="guide.fr.html" selected>Français</option><option value="guide.it.html">Italiano</option><option value="guide.pl.html">Polski</option><option value="guide.ru.html">Русский</option><option value="guide.uk.html">Українська</option><option value="guide.be.html">Беларуская</option><option value="guide.pt.html">Português</option><option value="guide.tr.html">Türkçe</option><option value="guide.id.html">Bahasa Indonesia</option><option value="guide.hi.html">हिन्दी</option><option value="guide.zh.html">简体中文</option><option value="guide.ko.html">한국어</option><option value="guide.ja.html">日本語</option><option value="guide.ar.html">العربية</option><option value="guide.he.html">עברית</option></select>
 
 *Les illustrations montrent l'interface en anglais.*
 
@@ -163,6 +163,7 @@ Le bouton en forme d'engrenage dans le coin du panneau ouvre les paramètres :
 - **Langue** — la langue du panneau, des éléments du menu de la page et de ce guide lorsqu'il est ouvert depuis le panneau. L'anglais est la langue par défaut.
 - **Pause entre les pages pendant l'analyse (ms)** — la pause entre deux pages. La valeur par défaut est 100. Augmentez-la si le site est lent ou commence à refuser les requêtes.
 - **Notifier à la fin de l'analyse** — affiche une notification système à la fin d'une analyse. Chrome vous demande l'autorisation une seule fois, au moment où vous activez l'option.
+- **Masquer le message de bienvenue** — le guide rapide n'est plus affiché dans la console à l'ouverture du panneau. Le bouton **Ne plus afficher ce message**, sous le guide rapide, fait la même chose.
 - **Historique des recherches** — le bouton `Effacer` supprime toutes les requêtes mémorisées.
 - Des liens vers ce guide, vers la Politique de confidentialité et vers la liste des nouveautés.
 

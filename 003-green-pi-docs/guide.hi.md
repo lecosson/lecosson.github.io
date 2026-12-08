@@ -2,7 +2,7 @@
 
 # Green π: site.querySelectorAll — उपयोगकर्ता गाइड
 
-<select aria-label="Language" onchange="location.href = this.value"><option value="guide.html">English</option><option value="guide.ru.html">Русский</option><option value="guide.es.html">Español</option><option value="guide.it.html">Italiano</option><option value="guide.de.html">Deutsch</option><option value="guide.fr.html">Français</option><option value="guide.pt.html">Português</option><option value="guide.pl.html">Polski</option><option value="guide.tr.html">Türkçe</option><option value="guide.id.html">Bahasa Indonesia</option><option value="guide.hi.html" selected>हिन्दी</option><option value="guide.zh.html">简体中文</option><option value="guide.ko.html">한국어</option><option value="guide.ja.html">日本語</option><option value="guide.ar.html">العربية</option></select>
+<select aria-label="Language" onchange="location.href = this.value"><option value="guide.html">English</option><option value="guide.de.html">Deutsch</option><option value="guide.es.html">Español</option><option value="guide.fr.html">Français</option><option value="guide.it.html">Italiano</option><option value="guide.pl.html">Polski</option><option value="guide.ru.html">Русский</option><option value="guide.uk.html">Українська</option><option value="guide.be.html">Беларуская</option><option value="guide.pt.html">Português</option><option value="guide.tr.html">Türkçe</option><option value="guide.id.html">Bahasa Indonesia</option><option value="guide.hi.html" selected>हिन्दी</option><option value="guide.zh.html">简体中文</option><option value="guide.ko.html">한국어</option><option value="guide.ja.html">日本語</option><option value="guide.ar.html">العربية</option><option value="guide.he.html">עברית</option></select>
 
 *चित्रों में इंटरफ़ेस अंग्रेज़ी में दिखाया गया है।*
 
@@ -163,6 +163,7 @@ Chrome के टूलबार में Green π के आइकन पर �
 - **भाषा** — पैनल की, पेज के मेनू के विकल्पों की और पैनल से खोली गई इस गाइड की भाषा। शुरू में अंग्रेज़ी चुनी होती है।
 - **स्कैन के दौरान पेजों के बीच विराम (ms)** — पेजों के बीच का विराम। शुरू में 100 होता है। अगर साइट धीमी है या अनुरोध ठुकराने लगती है, तो इसे बढ़ाएँ।
 - **स्कैन पूरा होने पर सूचना दें** — स्कैन के अंत में सिस्टम की सूचना दिखाता है। इसे चालू करते समय Chrome एक बार आपसे अनुमति माँगता है।
+- **स्वागत संदेश छिपाएँ** — पैनल खुलने पर संक्षिप्त गाइड अब कंसोल में नहीं दिखाई जाती। संक्षिप्त गाइड के नीचे का बटन **यह संदेश फिर न दिखाएँ** भी यही करता है।
 - **खोज इतिहास** — `साफ़ करें` बटन याद रखी गई सभी क्वेरी हटा देता है।
 - इस गाइड, निजता नीति और बदलावों की सूची के लिंक।
 
