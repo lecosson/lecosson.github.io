@@ -28,3 +28,5 @@ Możesz też kliknąć prawym przyciskiem myszy zaznaczony tekst, link lub obraz
 Wszystko zostaje na Twoim urządzeniu: rozszerzenie niczego nigdzie nie wysyła. Język rozszerzenia wybierzesz w oknie „Ustawienia” (przycisk z kołem zębatym).
 
 Pełny przewodnik: [guide.pl.md](guide.pl.md)
+
+Chrome Web Store: [Green π: site.querySelectorAll](https://chromewebstore.google.com/detail/khcaogcjgkkfaofmoiamdoebphjpanil)

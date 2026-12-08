@@ -10,6 +10,8 @@
 
 Green π 是一款 Chrome 扩展程序，可以一次搜索网站的所有页面：按可见文本、按 HTML 源代码、按 CSS 选择器或按 XPath。
 
+Chrome Web Store: [Green π: site.querySelectorAll](https://chromewebstore.google.com/detail/khcaogcjgkkfaofmoiamdoebphjpanil)
+
 ## 目录
 
 1. [工作原理](#工作原理)

@@ -28,3 +28,5 @@ Dilerseniz sayfada seçtiğiniz bir metne, bir bağlantıya veya bir görsele sa
 Her şey cihazınızda kalır: hiçbir yere hiçbir şey gönderilmez. Uzantının dili Ayarlar'dan (dişli düğmesi) seçilir.
 
 Ayrıntılı kılavuz: [guide.tr.md](guide.tr.md)
+
+Chrome Web Store: [Green π: site.querySelectorAll](https://chromewebstore.google.com/detail/khcaogcjgkkfaofmoiamdoebphjpanil)

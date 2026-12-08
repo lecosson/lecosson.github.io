@@ -10,6 +10,8 @@
 
 Green π는 사이트의 모든 페이지를 한꺼번에 검색하는 Chrome 확장 프로그램입니다. 화면에 보이는 텍스트, HTML 소스, CSS 선택자, XPath로 검색할 수 있습니다.
 
+Chrome Web Store: [Green π: site.querySelectorAll](https://chromewebstore.google.com/detail/khcaogcjgkkfaofmoiamdoebphjpanil)
+
 ## 목차
 
 1. [작동 방식](#작동-방식)

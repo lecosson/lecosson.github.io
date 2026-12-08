@@ -28,3 +28,5 @@ Vous pouvez aussi faire un clic droit sur un texte sélectionné, un lien ou une
 Tout reste sur votre appareil : rien n'est envoyé ailleurs. La langue de l'extension se choisit dans les Paramètres (le bouton en forme d'engrenage).
 
 Guide complet : [guide.fr.md](guide.fr.md)
+
+Chrome Web Store: [Green π: site.querySelectorAll](https://chromewebstore.google.com/detail/khcaogcjgkkfaofmoiamdoebphjpanil)

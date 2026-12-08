@@ -28,3 +28,5 @@ Atau klik kanan teks yang dipilih, tautan, atau gambar di halaman, lalu cari lan
 Semuanya tetap di perangkat Anda: tidak ada yang dikirim ke mana pun. Bahasa ekstensi dipilih di Pengaturan (tombol roda gigi).
 
 Panduan lengkap: [guide.id.md](guide.id.md)
+
+Chrome Web Store: [Green π: site.querySelectorAll](https://chromewebstore.google.com/detail/khcaogcjgkkfaofmoiamdoebphjpanil)

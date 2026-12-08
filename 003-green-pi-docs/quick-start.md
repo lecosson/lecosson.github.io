@@ -38,3 +38,5 @@ Or right-click a selected text, a link or an image on the page and search for it
 Everything stays on your device: nothing is sent anywhere. The language of the extension is chosen in Settings (the gear button).
 
 Full guide: [guide.md](guide.md)
+
+Chrome Web Store: [Green π: site.querySelectorAll](https://chromewebstore.google.com/detail/khcaogcjgkkfaofmoiamdoebphjpanil)

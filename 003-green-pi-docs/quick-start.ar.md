@@ -29,3 +29,5 @@
 كل شيء يبقى على جهازك، ولا يُرسل أي شيء إلى أي مكان. تُختار لغة الإضافة من الإعدادات (زر الترس).
 
 الدليل الكامل: [guide.ar.md](guide.ar.md)
+
+Chrome Web Store: [Green π: site.querySelectorAll](https://chromewebstore.google.com/detail/khcaogcjgkkfaofmoiamdoebphjpanil)

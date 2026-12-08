@@ -10,6 +10,8 @@
 
 Green π adalah ekstensi Chrome yang mencari di semua halaman situs sekaligus: berdasarkan teks yang terlihat, sumber HTML, selektor CSS, atau XPath.
 
+Chrome Web Store: [Green π: site.querySelectorAll](https://chromewebstore.google.com/detail/khcaogcjgkkfaofmoiamdoebphjpanil)
+
 ## Daftar isi
 
 1. [Cara kerja](#cara-kerja)

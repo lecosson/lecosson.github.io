@@ -28,3 +28,5 @@ También puedes hacer clic derecho sobre un texto seleccionado, un enlace o una 
 Todo se queda en tu dispositivo: no se envía nada a ninguna parte. El idioma de la extensión se elige en Ajustes (el botón del engranaje).
 
 Guía completa: [guide.es.md](guide.es.md)
+
+Chrome Web Store: [Green π: site.querySelectorAll](https://chromewebstore.google.com/detail/khcaogcjgkkfaofmoiamdoebphjpanil)

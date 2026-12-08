@@ -28,3 +28,5 @@ Oppure fai clic con il tasto destro su un testo selezionato, un link o un'immagi
 Tutto resta sul tuo dispositivo: nulla viene inviato altrove. La lingua dell'estensione si sceglie nelle Impostazioni (il pulsante con l'ingranaggio).
 
 Guida completa: [guide.it.md](guide.it.md)
+
+Chrome Web Store: [Green π: site.querySelectorAll](https://chromewebstore.google.com/detail/khcaogcjgkkfaofmoiamdoebphjpanil)

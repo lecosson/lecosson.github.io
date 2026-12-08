@@ -28,3 +28,5 @@
 データはすべてお使いのデバイスに残り、どこにも送信されません。拡張機能の言語は「設定」（歯車のボタン）で選べます。
 
 詳しいガイド：[guide.ja.md](guide.ja.md)
+
+Chrome Web Store: [Green π: site.querySelectorAll](https://chromewebstore.google.com/detail/khcaogcjgkkfaofmoiamdoebphjpanil)

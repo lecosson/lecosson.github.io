@@ -11,6 +11,8 @@
 
 Green π הוא תוסף ל-Chrome שמחפש בכל דפי האתר בבת אחת: לפי הטקסט הגלוי, לפי מקור ה-HTML, לפי סלקטור CSS או לפי XPath.
 
+Chrome Web Store: [Green π: site.querySelectorAll](https://chromewebstore.google.com/detail/khcaogcjgkkfaofmoiamdoebphjpanil)
+
 ## תוכן העניינים
 
 1. [איך זה עובד](#איך-זה-עובד)

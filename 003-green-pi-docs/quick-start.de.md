@@ -28,3 +28,5 @@ Oder klicken Sie auf der Seite mit der rechten Maustaste auf einen markierten Te
 Alles bleibt auf Ihrem Gerät: Es wird nichts irgendwohin gesendet. Die Sprache der Erweiterung wählen Sie in den Einstellungen (Zahnrad-Schaltfläche).
 
 Ausführliche Anleitung: [guide.de.md](guide.de.md)
+
+Chrome Web Store: [Green π: site.querySelectorAll](https://chromewebstore.google.com/detail/khcaogcjgkkfaofmoiamdoebphjpanil)

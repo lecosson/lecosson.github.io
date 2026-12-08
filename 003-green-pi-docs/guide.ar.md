@@ -11,6 +11,8 @@
 
 Green π إضافة لمتصفح Chrome تبحث في جميع صفحات الموقع دفعة واحدة: في النص الظاهر، أو في مصدر HTML، أو بمحدِّد CSS، أو بتعبير XPath.
 
+Chrome Web Store: [Green π: site.querySelectorAll](https://chromewebstore.google.com/detail/khcaogcjgkkfaofmoiamdoebphjpanil)
+
 ## المحتويات
 
 1. [كيف تعمل الإضافة](#كيف-تعمل-الإضافة)

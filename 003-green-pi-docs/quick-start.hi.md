@@ -28,3 +28,5 @@
 सब कुछ आपके डिवाइस पर ही रहता है: कहीं कुछ नहीं भेजा जाता। एक्सटेंशन की भाषा सेटिंग में चुनी जाती है (गियर वाला बटन)।
 
 पूरी गाइड: [guide.hi.md](guide.hi.md)
+
+Chrome Web Store: [Green π: site.querySelectorAll](https://chromewebstore.google.com/detail/khcaogcjgkkfaofmoiamdoebphjpanil)

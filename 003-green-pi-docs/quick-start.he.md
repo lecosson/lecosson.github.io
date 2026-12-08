@@ -29,3 +29,5 @@
 הכול נשאר במכשיר שלכם: שום דבר לא נשלח לשום מקום. את שפת התוסף בוחרים בהגדרות (כפתור גלגל השיניים).
 
 המדריך המלא: [guide.he.md](guide.he.md)
+
+Chrome Web Store: [Green π: site.querySelectorAll](https://chromewebstore.google.com/detail/khcaogcjgkkfaofmoiamdoebphjpanil)

@@ -10,6 +10,8 @@
 
 Green π एक Chrome एक्सटेंशन है जो साइट के सभी पेजों में एक साथ खोजता है: दिखने वाले टेक्स्ट में, HTML सोर्स में, CSS सेलेक्टर से या XPath से।
 
+Chrome Web Store: [Green π: site.querySelectorAll](https://chromewebstore.google.com/detail/khcaogcjgkkfaofmoiamdoebphjpanil)
+
 ## विषय-सूची
 
 1. [यह कैसे काम करता है](#यह-कैसे-काम-करता-है)

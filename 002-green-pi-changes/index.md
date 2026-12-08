@@ -16,6 +16,10 @@ See also the [Privacy Policy](../001-green-pi-policy/) and the documentation: [Q
 
 - The quick start in the extension console can be turned off: press the button "Don't show this message again" under it, or tick "Hide the welcome message" in Settings. Untick the setting to get it back.
 
+**Links**
+
+- Settings, the quick start and the user guide link to the extension page in the Chrome Web Store.
+
 ---
 
 ## 1.4 — 2026-12-08

@@ -28,3 +28,5 @@
 Усё застаецца на вашай прыладзе: пашырэнне нікуды нічога не адпраўляе. Мова пашырэння выбіраецца ў акне «Налады» (кнопка-шасцярня).
 
 Падрабязнае кіраўніцтва: [guide.be.md](guide.be.md)
+
+Chrome Web Store: [Green π: site.querySelectorAll](https://chromewebstore.google.com/detail/khcaogcjgkkfaofmoiamdoebphjpanil)

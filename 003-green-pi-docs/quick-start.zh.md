@@ -28,3 +28,5 @@
 所有数据都留在你的设备上，不会发送到任何地方。扩展程序的语言可以在“设置”（齿轮按钮）中选择。
 
 完整指南：[guide.zh.md](guide.zh.md)
+
+Chrome Web Store: [Green π: site.querySelectorAll](https://chromewebstore.google.com/detail/khcaogcjgkkfaofmoiamdoebphjpanil)

@@ -10,6 +10,8 @@
 
 Green π は、サイトのすべてのページをまとめて検索できる Chrome 拡張機能です。画面に見えるテキスト、HTML ソース、CSS セレクター、XPath で検索できます。
 
+Chrome Web Store: [Green π: site.querySelectorAll](https://chromewebstore.google.com/detail/khcaogcjgkkfaofmoiamdoebphjpanil)
+
 ## 目次
 
 1. [しくみ](#しくみ)

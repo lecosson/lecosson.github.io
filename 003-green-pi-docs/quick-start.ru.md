@@ -28,3 +28,5 @@
 Всё остаётся на вашем устройстве: расширение никуда ничего не отправляет. Язык расширения выбирается в окне «Настройки» (кнопка-шестерёнка).
 
 Подробное руководство: [guide.ru.md](guide.ru.md)
+
+Chrome Web Store: [Green π: site.querySelectorAll](https://chromewebstore.google.com/detail/khcaogcjgkkfaofmoiamdoebphjpanil)

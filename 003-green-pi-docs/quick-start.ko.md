@@ -28,3 +28,5 @@
 모든 데이터는 내 기기에만 남으며 어디로도 전송되지 않습니다. 확장 프로그램의 언어는 설정(톱니바퀴 버튼)에서 고를 수 있습니다.
 
 전체 설명서: [guide.ko.md](guide.ko.md)
+
+Chrome Web Store: [Green π: site.querySelectorAll](https://chromewebstore.google.com/detail/khcaogcjgkkfaofmoiamdoebphjpanil)

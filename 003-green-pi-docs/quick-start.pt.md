@@ -28,3 +28,5 @@ Você também pode clicar com o botão direito em um texto selecionado, um link 
 Tudo fica no seu dispositivo: nada é enviado para lugar nenhum. O idioma da extensão é escolhido em Configurações (o botão da engrenagem).
 
 Guia completo: [guide.pt.md](guide.pt.md)
+
+Chrome Web Store: [Green π: site.querySelectorAll](https://chromewebstore.google.com/detail/khcaogcjgkkfaofmoiamdoebphjpanil)

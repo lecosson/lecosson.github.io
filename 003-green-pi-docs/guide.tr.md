@@ -10,6 +10,8 @@
 
 Green π, bir sitenin bütün sayfalarında aynı anda arama yapan bir Chrome uzantısıdır: görünen metne, HTML kaynağına, CSS seçiciye veya XPath'e göre arar.
 
+Chrome Web Store: [Green π: site.querySelectorAll](https://chromewebstore.google.com/detail/khcaogcjgkkfaofmoiamdoebphjpanil)
+
 ## İçindekiler
 
 1. [Nasıl çalışır](#nasıl-çalışır)

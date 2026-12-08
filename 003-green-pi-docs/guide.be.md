@@ -10,6 +10,8 @@
 
 Green π — пашырэнне Chrome, якое шукае адразу па ўсіх старонках сайта: па бачным тэксце, па зыходным кодзе HTML, па CSS-селектары або па XPath.
 
+Chrome Web Store: [Green π: site.querySelectorAll](https://chromewebstore.google.com/detail/khcaogcjgkkfaofmoiamdoebphjpanil)
+
 ## Змест
 
 1. [Як гэта працуе](#як-гэта-працуе)

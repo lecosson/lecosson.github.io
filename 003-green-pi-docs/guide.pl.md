@@ -10,6 +10,8 @@
 
 Green π to rozszerzenie Chrome, które przeszukuje wszystkie strony witryny naraz: według widocznego tekstu, kodu źródłowego HTML, selektora CSS lub wyrażenia XPath.
 
+Chrome Web Store: [Green π: site.querySelectorAll](https://chromewebstore.google.com/detail/khcaogcjgkkfaofmoiamdoebphjpanil)
+
 ## Spis treści
 
 1. [Jak to działa](#jak-to-działa)

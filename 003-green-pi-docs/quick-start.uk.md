@@ -28,3 +28,5 @@
 Усе залишається на вашому пристрої: розширення нікуди нічого не надсилає. Мову розширення можна вибрати у вікні «Налаштування» (кнопка-шестерня).
 
 Докладний посібник: [guide.uk.md](guide.uk.md)
+
+Chrome Web Store: [Green π: site.querySelectorAll](https://chromewebstore.google.com/detail/khcaogcjgkkfaofmoiamdoebphjpanil)

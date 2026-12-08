@@ -10,6 +10,8 @@
 
 Green π es una extensión de Chrome que busca en todas las páginas de un sitio a la vez: por texto visible, por código fuente HTML, por selector CSS o por XPath.
 
+Chrome Web Store: [Green π: site.querySelectorAll](https://chromewebstore.google.com/detail/khcaogcjgkkfaofmoiamdoebphjpanil)
+
 ## Contenido
 
 1. [Cómo funciona](#cómo-funciona)
