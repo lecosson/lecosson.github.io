@@ -57,9 +57,8 @@ Panel zawsze pracuje z witryną z aktywnej karty. Przejdź na inną kartę, a wi
 | 1 | **Akcje** | `skanuj witrynę`, `Audyt SEO`, `raport`, `wyczyść dziennik`, `przerwij działanie` |
 | 2 | **Status**, **Witryna**, **Ostatni skan**, **Zeskanowano** | Co robi rozszerzenie, witryna z aktywnej karty, kiedy ją skanowano i ile stron zapisano |
 | 3 | **Szukaj** | Lista rodzajów wyszukiwania, pole zapytania i przycisk `szukaj` |
-| 4 | **Wyniki** | Przyciski dla znalezionych stron; wiersz pojawia się, gdy coś zostanie znalezione |
-| 5 | Konsola | Komunikaty o postępie i znalezione strony |
-| 6 | Ustawienia | Przycisk z kołem zębatym w rogu |
+| 4 | Konsola | Komunikaty o postępie, znalezione strony i — po wyszukiwaniu, które coś znalazło — przyciski wyników na końcu |
+| 5 | Ustawienia | Przycisk z kołem zębatym w rogu |
 
 W wąskim panelu przyciski i pola są u góry, a konsola pod nimi. Poszerz panel, a ustawią się obok siebie.
 
@@ -101,7 +100,8 @@ Szczegóły:
 - **tekst** i **źródło** nie rozróżniają wielkości liter: `Price` znajdzie `price` i `PRICE`. Wyrażenia regularne także jej nie rozróżniają.
 - **Zapytanie jest sprawdzane podczas pisania.** Błędny selektor CSS, wyrażenie XPath lub wyrażenie regularne zostaje podświetlone na czerwono wraz z wyjaśnieniem, a wyszukiwanie się nie uruchamia.
 - **Po zmianie rodzaju zapytanie zostaje w polu.** Wpisałeś tekst i chcesz poszukać go w kodzie źródłowym? Wystarczy przełączyć rodzaj.
-- **Każda znaleziona strona to jeden wiersz konsoli**: link, tytuł i liczba dopasowań w nawiasie. Kliknięcie linku otwiera stronę w nowej karcie. Po wyszukiwaniu rodzaju **tekst** link przewija otwartą stronę do znalezionych słów.
+- **Każda znaleziona strona to dwa wiersze konsoli**: link, a pod nim tytuł i liczba dopasowań w nawiasie. Długi link lub tytuł jest ucinany wielokropkiem. Kliknięcie linku otwiera stronę w nowej karcie. Po wyszukiwaniu rodzaju **tekst** link przewija otwartą stronę do znalezionych słów.
+- **CSS i XPath mogą pokazać same elementy.** To funkcja eksperymentalna, zobacz [Funkcje eksperymentalne](#funkcje-eksperymentalne). Po jej włączeniu pod wierszem wyszukiwania pojawia się pole wyboru **Szukaj węzłów**.
 - **Nie zamykaj panelu podczas wyszukiwania.** Zamknięcie panelu zatrzymuje wyszukiwanie.
 
 ### Historia wyszukiwania
@@ -112,7 +112,7 @@ Aby usunąć jedno zapytanie, kliknij krzyżyk w jego wierszu albo podświetl wi
 
 ## Praca z wynikami
 
-Gdy wyszukiwanie coś znajdzie, pojawia się wiersz **Wyniki**:
+Gdy wyszukiwanie coś znajdzie, na końcu konsoli, pod znalezionymi stronami, pojawiają się przyciski wyników:
 
 | Przycisk | Co robi |
 |----------|---------|
@@ -120,8 +120,76 @@ Gdy wyszukiwanie coś znajdzie, pojawia się wiersz **Wyniki**:
 | `kopiuj adresy` | Kopiuje adresy, po jednym w wierszu. |
 | `kopiuj tabelę` | Kopiuje tabelę: tytuł, dopasowania, adres. Po wklejeniu do dokumentu lub arkusza kalkulacyjnego pozostaje tabelą. |
 | `eksport CSV` | Pobiera plik `search-results.csv`. |
+| `kopiuj węzły` | Tylko po wyszukiwaniu z włączonym **Szukaj węzłów**: kopiuje wszystkie znalezione węzły wszystkich stron, po jednym w wierszu. |
+| `kopiuj wynik` | Tylko po wyszukiwaniu z włączonym **Postprocessing**: kopiuje wynik Twojego kodu, po jednym elemencie w wierszu. |
 
-Wyniki zostają do następnego wyszukiwania, następnego skanowania albo przejścia na inną witrynę.
+Przyciski zostają na końcu konsoli do następnego wyszukiwania, następnego skanowania, kliknięcia `wyczyść dziennik` albo przejścia na inną witrynę.
+
+## Funkcje eksperymentalne
+
+Dwie funkcje są eksperymentalne. Obie są domyślnie wyłączone. Włącz je w [ustawieniach](#ustawienia), w sekcji **Funkcje eksperymentalne**:
+
+- **Szukaj węzłów** — pole wyboru **Szukaj węzłów** pod wierszem wyszukiwania, tylko dla CSS i XPath;
+- **Postprocessing** — pole wyboru **Postprocessing**, które można włączyć tylko wtedy, gdy **Szukaj węzłów** jest włączone. Wyłączenie **Szukaj węzłów** wyłącza też **Postprocessing**.
+
+Funkcje eksperymentalne mogą zmienić się lub zostać usunięte w późniejszych wersjach.
+
+### Szukaj węzłów
+
+Przy włączonym polu **Szukaj węzłów** konsola wypisuje znalezione elementy (węzły) pod każdą znalezioną stroną:
+
+- element jest pokazany jako swój HTML, na przykład `<a href="/about">About</a>`;
+- dla XPath atrybut daje swoją wartość, na przykład `https://example.com` dla `//a/@href`, a węzeł tekstowy — swój tekst;
+- każdy element to jeden wiersz; długi jest ucinany wielokropkiem w konsoli i pokazywany w całości w `kopiuj węzły`, `kopiuj tabelę` i w pliku CSV;
+- konsola pokazuje pierwsze 10 elementów strony i podaje, ile jest kolejnych.
+
+**Ograniczenia — przeczytaj je.** Wyszukiwanie może znaleźć bardzo wiele węzłów (na przykład `div` na dużej stronie), dlatego rozszerzenie utrzymuje wynik w tych granicach:
+
+- **do 1000 węzłów na stronę** — pozostałe węzły strony nie są zachowywane;
+- **każdy węzeł do 10000 znaków** — dłuższy węzeł jest ucinany wielokropkiem;
+- w konsoli pokazywanych jest pierwszych 10 węzłów strony, każdy ucięty do 500 znaków.
+
+Przy włączonym polu `kopiuj tabelę` i plik CSV zawierają jeden wiersz na węzeł, a dane strony powtarzają się w każdym wierszu.
+
+### Postprocessing
+
+**Postprocessing** pozwala napisać własny kod JavaScript, który przetwarza wszystkie znalezione węzły naraz, po sprawdzeniu każdej strony przez wyszukiwanie. Jego wynik zastępuje listę węzłów.
+
+W polu tekstowym napisz tylko treść funkcji. Rozszerzenie opakowuje ją tak:
+
+```
+function postprocess(found) {
+    ...your code...
+}
+```
+
+`found` to tablica obiektów `{ url, node }`: adres strony i jeden węzeł znaleziony na niej. Tablica zawiera węzły wszystkich znalezionych stron, w kolejności stron. To, co funkcja zwróci (`return`), jest wynikiem. Wynik, który nie jest tablicą, liczy się jako jeden element.
+
+Przykłady:
+
+```
+return found.map(({url, node}) => url + " " + node.outerHTML);
+```
+
+```
+return [...new Set(found.map(({node}) => node.outerHTML))];
+```
+
+```
+return found.map(({url}) => url);
+```
+
+Warto wiedzieć:
+
+- **Kod uruchamia się raz**, po zakończeniu wyszukiwania, na węzłach wszystkich stron.
+- **Porównuj napisy, nie węzły.** Dwa węzły o tym samym HTML to dla kodu dwa różne obiekty, więc `Set` węzłów nie usunie duplikatów. Użyj zamiast tego `node.outerHTML` (albo `node.value` dla atrybutu).
+- **Wynik pokazywany jest za listą stron**: konsola wypisuje pierwsze 10 wierszy, a wiersz `✅ Wynik postprocessingu: N` podaje łączną liczbę. `kopiuj wynik` kopiuje wszystkie wiersze, do 100000 wierszy po najwyżej 10000 znaków każdy.
+- **Obowiązują te same ograniczenia** dla węzłów co w **Szukaj węzłów**: do 1000 węzłów na stronę.
+- **Kod jest sprawdzany podczas pisania.** Błąd składni pokazywany jest pod polem, a wyszukiwanie nie rusza, dopóki on tam jest.
+- **Błąd w działaniu kodu** (na przykład `found[0].node.foo.bar`) zatrzymuje wyszukiwanie i jest pokazany w konsoli.
+- **Kod może działać najwyżej 30 sekund.** Dłuższe działanie jest zatrzymywane z komunikatem.
+- **Pamięć.** Węzły każdej znalezionej strony są trzymane w pamięci do zakończenia wyszukiwania. Na bardzo dużej witrynie z zapytaniem pasującym prawie do każdej strony może to zużyć dużo pamięci; wtedy użyj węższego zapytania.
+- **Kod nie ma dostępu do sieci.** Działa na osobnej stronie rozszerzenia, bez dostępu do internetu i do witryny.
 
 ## Wyszukiwanie z menu strony
 
@@ -150,7 +218,7 @@ W konsoli pojawia się jeden wiersz na każdą kontrolę z liczbą stron, na kt�
 - brak linku canonical, języka strony (`html lang`) lub metatagu viewport;
 - obrazy bez tekstu alt, linki bez tekstu, zasoby ładowane przez `http://`.
 
-Przycisk `pokaż strony` w wierszu uruchamia zwykłe wyszukiwanie tego problemu: strony pojawiają się w konsoli i w wierszu **Wyniki**, gdzie można je otworzyć, skopiować lub wyeksportować. Zapytanie kontroli trafia do pola wyszukiwania, więc widać, jak działa, i można je zmienić.
+Przycisk `pokaż strony` w wierszu uruchamia zwykłe wyszukiwanie tego problemu: strony pojawiają się w konsoli, gdzie przyciski na jej końcu pozwalają je otworzyć, skopiować lub wyeksportować. Zapytanie kontroli trafia do pola wyszukiwania, więc widać, jak działa, i można je zmienić.
 
 ## Raport i usuwanie zapisanych stron
 
@@ -167,6 +235,7 @@ Przycisk z kołem zębatym w rogu panelu otwiera ustawienia:
 - **Powiadom o zakończeniu skanowania** — pokazuje powiadomienie systemowe po zakończeniu skanowania. Chrome jeden raz poprosi o zgodę, gdy włączysz tę opcję.
 - **Ukryj wiadomość powitalną** — skrócony przewodnik nie jest już wypisywany w konsoli po otwarciu panelu. To samo robi przycisk **Nie pokazuj więcej tej wiadomości** pod skróconym przewodnikiem.
 - **Historia wyszukiwania** — przycisk `wyczyść` usuwa wszystkie zapamiętane zapytania.
+- **Funkcje eksperymentalne** — przełączniki [Szukaj węzłów i Postprocessing](#funkcje-eksperymentalne). Obie są domyślnie wyłączone.
 - Linki do tego przewodnika, do polityki prywatności i do listy zmian.
 
 ## Przydatne zapytania
@@ -217,3 +286,6 @@ Szczegóły: [Privacy Policy](https://lecosson.github.io/001-green-pi-policy/) (
 | Pole zapytania jest czerwone | W selektorze, wyrażeniu lub wzorcu jest błąd: przeczytaj komunikat pod polem. |
 | `⚠ Zajęte: …` | Trwa inna operacja. Poczekaj na jej koniec albo naciśnij `przerwij działanie`. |
 | Wiele wierszy `⚠ HTTP 429` podczas skanowania | Witryna ogranicza żądania. Zwiększ przerwę w [ustawieniach](#ustawienia) i zeskanuj ponownie. |
+| `❌ Kod postprocessingu zakończył się błędem: …` | Kod ma błąd. Komunikat pokazuje, który. Popraw kod i wyszukaj ponownie. |
+| `❌ Kod postprocessingu działał dłużej niż 30 s i został zatrzymany` | Kod działa za długo, zwykle to pętla, która się nie kończy. Uprość go. |
+| Pole wyboru **Postprocessing** w ustawieniach jest szare | Najpierw włącz **Szukaj węzłów**. |

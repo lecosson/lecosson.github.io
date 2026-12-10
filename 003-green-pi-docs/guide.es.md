@@ -57,9 +57,8 @@ El panel siempre trabaja con el sitio de la pestaña activa. Si cambias de pesta
 | 1 | **Acciones** | `Escanear sitio`, `Auditoría SEO`, `Informe`, `Limpiar registro`, `Interrumpir` |
 | 2 | **Estado**, **Sitio**, **Último escaneo**, **Escaneadas** | Qué está haciendo la extensión, el sitio de la pestaña activa, cuándo se escaneó y cuántas páginas hay guardadas |
 | 3 | **Búsqueda** | La lista de tipos de búsqueda, el campo de consulta y el botón `Buscar` |
-| 4 | **Resultados** | Botones para las páginas encontradas; la fila aparece cuando se encuentra algo |
-| 5 | Consola | Mensajes de progreso y páginas encontradas |
-| 6 | Ajustes | El botón del engranaje en la esquina |
+| 4 | Consola | Mensajes de progreso, páginas encontradas y, tras una búsqueda con resultados, al final los botones de los resultados |
+| 5 | Ajustes | El botón del engranaje en la esquina |
 
 En un panel estrecho, los controles están arriba y la consola, debajo. Si ensanchas el panel, se colocan uno al lado del otro.
 
@@ -101,7 +100,8 @@ Detalles:
 - **texto** y **código** no distinguen mayúsculas de minúsculas: `Price` encuentra `price` y `PRICE`. Las expresiones regulares tampoco las distinguen.
 - **La consulta se comprueba mientras escribes.** Un selector CSS, una expresión XPath o una expresión regular incorrectos se resaltan en rojo con una explicación, y la búsqueda no se inicia.
 - **La consulta permanece en el campo al cambiar de tipo.** ¿Escribiste un texto y quieres buscarlo en el código? Solo cambia el tipo.
-- **Cada página encontrada es una línea en la consola**: el enlace, el título y el número de coincidencias entre paréntesis. Un clic en el enlace abre la página en una pestaña nueva. Después de una búsqueda de tipo **texto**, el enlace desplaza la página abierta hasta las palabras encontradas.
+- **Cada página encontrada ocupa dos líneas en la consola**: el enlace y, debajo, el título y el número de coincidencias entre paréntesis. Un enlace o un título largo se corta con puntos suspensivos. Un clic en el enlace abre la página en una pestaña nueva. Después de una búsqueda de tipo **texto**, el enlace desplaza la página abierta hasta las palabras encontradas.
+- **CSS y XPath pueden mostrar los propios elementos.** Es una función experimental, véase [Funciones experimentales](#funciones-experimentales). Si está activada, aparece la casilla **Buscar nodos** debajo de la fila de búsqueda.
 - **Mantén el panel abierto durante la búsqueda.** Si lo cierras, la búsqueda se detiene.
 
 ### Historial de búsqueda
@@ -112,7 +112,7 @@ Para quitar una consulta, haz clic en la cruz de su fila o resalta la fila y pul
 
 ## Trabajar con los resultados
 
-Cuando una búsqueda encuentra algo, aparece la fila **Resultados**:
+Cuando una búsqueda encuentra algo, aparecen los botones de los resultados al final de la consola, bajo las páginas encontradas:
 
 | Botón | Qué hace |
 |-------|----------|
@@ -120,8 +120,76 @@ Cuando una búsqueda encuentra algo, aparece la fila **Resultados**:
 | `Copiar URL` | Copia las direcciones, una por línea. |
 | `Copiar tabla` | Copia una tabla: título, coincidencias, dirección. Pégala en un documento o en una hoja de cálculo y seguirá siendo una tabla. |
 | `Exportar CSV` | Descarga `search-results.csv`. |
+| `copiar nodos` | Solo después de una búsqueda con **Buscar nodos** activado: copia todos los nodos encontrados de todas las páginas, uno por línea. |
+| `copiar resultado` | Solo después de una búsqueda con **Postprocesado** activado: copia el resultado de tu código, un elemento por línea. |
 
-Los resultados se conservan hasta la siguiente búsqueda, el siguiente escaneo o el cambio a otro sitio.
+Los botones se mantienen al final de la consola hasta la siguiente búsqueda, el siguiente escaneo, un clic en `Limpiar registro` o un cambio a otro sitio.
+
+## Funciones experimentales
+
+Hay dos funciones experimentales. Ambas están desactivadas de forma predeterminada. Actívalas en [Ajustes](#ajustes), en la sección **Funciones experimentales**:
+
+- **Buscar nodos**: la casilla **Buscar nodos** debajo de la fila de búsqueda, solo para CSS y XPath;
+- **Postprocesado**: la casilla **Postprocesado**, que solo puede activarse cuando **Buscar nodos** está activado. Al desactivar **Buscar nodos**, también se desactiva **Postprocesado**.
+
+Las funciones experimentales pueden cambiar o eliminarse en versiones posteriores.
+
+### Buscar nodos
+
+Con la casilla **Buscar nodos** activada, la consola muestra los elementos encontrados (nodos) debajo de cada página encontrada:
+
+- un elemento se muestra como su HTML, por ejemplo `<a href="/about">About</a>`;
+- en XPath, un atributo muestra su valor, por ejemplo `https://example.com` para `//a/@href`, y un nodo de texto muestra su texto;
+- cada elemento ocupa una línea; uno largo se corta con puntos suspensivos en la consola y se muestra completo en `copiar nodos`, `Copiar tabla` y en el archivo CSV;
+- la consola muestra los primeros 10 elementos de una página y dice cuántos más hay.
+
+**Límites: léelos.** Una búsqueda puede encontrar muchísimos nodos (por ejemplo, `div` en una página grande), así que la extensión mantiene el resultado dentro de estos límites:
+
+- **hasta 1000 nodos por página**: el resto de nodos de una página no se guarda;
+- **cada nodo tiene hasta 10000 caracteres**: un nodo más largo se corta con puntos suspensivos;
+- en la consola se muestran los primeros 10 nodos de una página, cada uno cortado a 500 caracteres.
+
+Con la casilla activada, `Copiar tabla` y el archivo CSV contienen una fila por nodo, y los datos de la página se repiten en cada fila.
+
+### Postprocesado
+
+**Postprocesado** te permite escribir tu propio JavaScript que procesa todos los nodos encontrados a la vez, después de que la búsqueda haya revisado todas las páginas. Su resultado sustituye la lista de nodos.
+
+Escribe solo el cuerpo de la función en el campo de texto. La extensión lo envuelve así:
+
+```
+function postprocess(found) {
+    ...your code...
+}
+```
+
+`found` es un array de objetos `{ url, node }`: la dirección de la página y un nodo encontrado en ella. El array contiene los nodos de todas las páginas encontradas, en el orden de las páginas. Lo que devuelve la función (`return`) es el resultado. Un resultado que no es un array cuenta como un elemento.
+
+Ejemplos:
+
+```
+return found.map(({url, node}) => url + " " + node.outerHTML);
+```
+
+```
+return [...new Set(found.map(({node}) => node.outerHTML))];
+```
+
+```
+return found.map(({url}) => url);
+```
+
+Conviene saber:
+
+- **El código se ejecuta una vez**, cuando la búsqueda ha terminado, sobre los nodos de todas las páginas.
+- **Compara cadenas, no nodos.** Dos nodos con el mismo HTML son dos objetos distintos para el código, así que un `Set` de nodos no elimina duplicados. Usa `node.outerHTML` (o `node.value` para un atributo).
+- **El resultado se muestra después de la lista de páginas**: la consola muestra las primeras 10 líneas y la línea `✅ Resultado del postprocesado: N` indica el total. `copiar resultado` copia todas las líneas, hasta 100000 líneas de hasta 10000 caracteres cada una.
+- **Los mismos límites** que en **Buscar nodos** se aplican a los nodos: hasta 1000 nodos por página.
+- **El código se comprueba mientras escribes.** Un error de sintaxis se muestra debajo del campo, y la búsqueda no se inicia mientras siga ahí.
+- **Un error durante la ejecución** (por ejemplo, `found[0].node.foo.bar`) detiene la búsqueda y se muestra en la consola.
+- **El código puede ejecutarse como máximo 30 segundos.** Una ejecución más larga se detiene con un mensaje.
+- **Memoria.** Los nodos de cada página encontrada se guardan en memoria hasta que termina la búsqueda. En un sitio muy grande con una consulta que coincide con casi todas las páginas, esto puede consumir mucha memoria; en ese caso usa una consulta más restrictiva.
+- **El código no puede acceder a la red.** Se ejecuta en una página aparte de la extensión, sin acceso a internet ni al sitio.
 
 ## Buscar desde el menú de la página
 
@@ -150,7 +218,7 @@ La consola muestra una línea por comprobación con el número de páginas que t
 - no hay enlace canonical, no se indica el idioma de la página (`html lang`) o falta la metaetiqueta viewport;
 - imágenes sin texto alt, enlaces sin texto, recursos cargados por `http://`.
 
-El botón `ver páginas` de una línea ejecuta la búsqueda habitual de ese problema: las páginas aparecen en la consola y en la fila **Resultados**, donde puede abrirlas, copiarlas o exportarlas. La consulta de la comprobación se coloca en el campo de búsqueda, así puede ver cómo funciona y cambiarla.
+El botón `ver páginas` de una línea ejecuta la búsqueda habitual de ese problema: las páginas aparecen en la consola, donde los botones al final le permiten abrirlas, copiarlas o exportarlas. La consulta de la comprobación se coloca en el campo de búsqueda, así puede ver cómo funciona y cambiarla.
 
 ## Informe y eliminación de páginas guardadas
 
@@ -167,6 +235,7 @@ El botón del engranaje en la esquina del panel abre los ajustes:
 - **Avisar cuando termine el escaneo**: muestra una notificación del sistema al final del escaneo. Chrome te pide permiso una sola vez, al activar la opción.
 - **Ocultar el mensaje de bienvenida**: la guía rápida deja de mostrarse en la consola al abrir el panel. Lo mismo hace el botón **No volver a mostrar este mensaje**, situado debajo de la guía rápida.
 - **Historial de búsqueda**: el botón `Borrar` elimina todas las consultas recordadas.
+- **Funciones experimentales**: los interruptores de [Buscar nodos y Postprocesado](#funciones-experimentales). Ambas están desactivadas de forma predeterminada.
 - Enlaces a esta guía, a la Política de privacidad y a la lista de cambios.
 
 ## Consultas útiles
@@ -217,3 +286,6 @@ Detalles: [Política de privacidad](https://lecosson.github.io/001-green-pi-poli
 | El campo de consulta está en rojo | El selector, la expresión o el patrón tienen un error: lee el mensaje que aparece debajo del campo. |
 | `⚠ Ocupado: …` | Hay otra operación en curso. Espera a que termine o pulsa `Interrumpir`. |
 | Muchas líneas `⚠ HTTP 429` durante un escaneo | El sitio limita las solicitudes. Aumenta la pausa en [Ajustes](#ajustes) y vuelve a escanear. |
+| `❌ Error en el código de postprocesado: …` | El código tiene un error. El mensaje indica cuál. Corrígelo y vuelve a buscar. |
+| `❌ El código de postprocesado se ejecutó más de 30 s y se detuvo` | El código tarda demasiado, normalmente por un bucle que no termina. Simplifícalo. |
+| La casilla **Postprocesado** en Ajustes está en gris | Activa primero **Buscar nodos**. |

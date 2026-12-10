@@ -57,9 +57,8 @@ Panel selalu bekerja dengan situs di tab aktif. Pindah ke tab lain, dan baris **
 | 1 | **Tindakan** | `Pindai situs`, `Audit SEO`, `Laporan`, `Bersihkan log`, `Hentikan tindakan` |
 | 2 | **Status**, **Situs**, **Pindaian terakhir**, **Dipindai** | Apa yang sedang dikerjakan ekstensi, situs di tab aktif, kapan situs dipindai, dan berapa halaman yang tersimpan |
 | 3 | **Cari** | Daftar jenis pencarian, kolom kueri, dan tombol `Cari` |
-| 4 | **Hasil** | Tombol untuk halaman yang ditemukan; baris ini muncul jika ada yang ditemukan |
-| 5 | Konsol | Pesan kemajuan dan halaman yang ditemukan |
-| 6 | Pengaturan | Tombol roda gigi di sudut |
+| 4 | Konsol | Pesan kemajuan, halaman yang ditemukan, dan setelah pencarian dengan hasil, tombol hasil di bagian bawah |
+| 5 | Pengaturan | Tombol roda gigi di sudut |
 
 Pada panel yang sempit, kontrol berada di atas dan konsol di bawah. Lebarkan panel, dan keduanya berdampingan.
 
@@ -101,7 +100,8 @@ Rinciannya:
 - **teks** dan **sumber** tidak membedakan huruf besar dan kecil: `Price` menemukan `price` dan `PRICE`. Ekspresi reguler juga tidak membedakannya.
 - **Kueri diperiksa saat Anda mengetik.** Selektor CSS, ekspresi XPath, atau ekspresi reguler yang salah disorot merah disertai penjelasan, dan pencarian tidak dimulai.
 - **Kueri tetap ada di kolom saat Anda mengganti jenis.** Sudah mengetik teks dan ingin mencarinya di sumber? Cukup ganti jenisnya.
-- **Setiap halaman yang ditemukan menjadi satu baris di konsol**: tautan, judul, dan jumlah kecocokan dalam tanda kurung. Klik tautan untuk membuka halaman di tab baru. Setelah pencarian **teks**, tautan menggulir halaman yang dibuka ke kata-kata yang ditemukan.
+- **Setiap halaman yang ditemukan menempati dua baris di konsol**: tautan, lalu di bawahnya judul dan jumlah kecocokan dalam tanda kurung. Tautan atau judul yang panjang dipotong dengan elipsis. Klik tautan untuk membuka halaman di tab baru. Setelah pencarian **teks**, tautan menggulir halaman yang dibuka ke kata-kata yang ditemukan.
+- **CSS dan XPath dapat menampilkan elemennya sendiri.** Ini fungsi eksperimental, lihat [Fitur eksperimental](#fitur-eksperimental). Jika diaktifkan, kotak centang **Cari node** muncul di bawah baris pencarian.
 - **Biarkan panel terbuka selama pencarian.** Menutupnya menghentikan pencarian.
 
 ### Riwayat pencarian
@@ -112,7 +112,7 @@ Untuk menghapus satu kueri, klik tanda silang di barisnya atau sorot baris itu l
 
 ## Mengolah hasil
 
-Jika pencarian menemukan sesuatu, baris **Hasil** muncul:
+Jika pencarian menemukan sesuatu, tombol untuk hasil muncul di bagian bawah konsol, di bawah halaman yang ditemukan:
 
 | Tombol | Fungsinya |
 |--------|-----------|
@@ -120,8 +120,76 @@ Jika pencarian menemukan sesuatu, baris **Hasil** muncul:
 | `Salin URL` | Menyalin alamat, satu per baris. |
 | `Salin tabel` | Menyalin tabel: judul, kecocokan, alamat. Tempelkan ke dokumen atau spreadsheet, dan bentuknya tetap tabel. |
 | `Ekspor CSV` | Mengunduh `search-results.csv`. |
+| `salin node` | Hanya setelah pencarian dengan **Cari node** aktif: menyalin semua node yang ditemukan dari semua halaman, satu per baris. |
+| `salin hasil` | Hanya setelah pencarian dengan **Pascaproses** aktif: menyalin hasil kode Anda, satu item per baris. |
 
-Hasil tetap ada sampai pencarian berikutnya, pemindaian berikutnya, atau perpindahan ke situs lain.
+Tombol tetap berada di bagian bawah konsol sampai pencarian berikutnya, pemindaian berikutnya, klik `Bersihkan log`, atau perpindahan ke situs lain.
+
+## Fitur eksperimental
+
+Dua fungsi bersifat eksperimental. Keduanya nonaktif secara default. Aktifkan di [Pengaturan](#pengaturan), pada bagian **Fitur eksperimental**:
+
+- **Cari node** — kotak centang **Cari node** di bawah baris pencarian, hanya untuk CSS dan XPath;
+- **Pascaproses** — kotak centang **Pascaproses**, yang hanya bisa diaktifkan jika **Cari node** aktif. Mematikan **Cari node** juga mematikan **Pascaproses**.
+
+Fungsi eksperimental dapat berubah atau dihapus di versi berikutnya.
+
+### Cari node
+
+Jika kotak centang aktif, konsol menampilkan elemen (node) yang ditemukan di bawah setiap halaman yang ditemukan:
+
+- elemen ditampilkan sebagai HTML-nya, misalnya `<a href="/about">About</a>`;
+- untuk XPath, atribut menampilkan nilainya, misalnya `https://example.com` untuk `//a/@href`, dan node teks menampilkan teksnya;
+- setiap elemen satu baris; elemen yang panjang dipotong dengan elipsis di konsol dan ditampilkan penuh di `salin node`, `salin tabel`, dan berkas CSV;
+- konsol menampilkan 10 elemen pertama dari sebuah halaman, dan menyebutkan berapa banyak lagi.
+
+**Batasan — mohon baca.** Pencarian dapat menemukan sangat banyak node (misalnya `div` di halaman besar), jadi ekstensi menjaga hasilnya dalam batasan berikut:
+
+- **hingga 1000 node per halaman** — sisa node halaman tidak disimpan;
+- **setiap node hingga 10000 karakter** — node yang lebih panjang dipotong dengan elipsis;
+- di konsol, 10 node pertama sebuah halaman ditampilkan, masing-masing dipotong hingga 500 karakter.
+
+Dengan kotak centang aktif, `salin tabel` dan berkas CSV berisi satu baris per node, dan data halaman diulang di setiap baris.
+
+### Pascaproses
+
+**Pascaproses** memungkinkan Anda menulis JavaScript sendiri yang memproses semua node yang ditemukan sekaligus, setelah pencarian memeriksa setiap halaman. Hasilnya menggantikan daftar node.
+
+Tulis hanya isi fungsi di kolom teks. Ekstensi membungkusnya seperti ini:
+
+```
+function postprocess(found) {
+    ...your code...
+}
+```
+
+`found` adalah larik objek `{ url, node }`: alamat halaman dan satu node yang ditemukan di halaman itu. Larik berisi node dari semua halaman yang ditemukan, sesuai urutan halaman. Apa pun yang dikembalikan fungsi (`return`) menjadi hasilnya. Hasil yang bukan larik dihitung sebagai satu item.
+
+Contoh:
+
+```
+return found.map(({url, node}) => url + " " + node.outerHTML);
+```
+
+```
+return [...new Set(found.map(({node}) => node.outerHTML))];
+```
+
+```
+return found.map(({url}) => url);
+```
+
+Hal yang perlu diketahui:
+
+- **Kode dijalankan sekali**, saat pencarian selesai, atas node dari semua halaman.
+- **Bandingkan string, bukan node.** Dua node dengan HTML yang sama adalah dua objek berbeda bagi kode, sehingga `Set` dari node tidak menghapus duplikat. Gunakan `node.outerHTML` (atau `node.value` untuk atribut).
+- **Hasil ditampilkan setelah daftar halaman**: konsol menampilkan 10 baris pertama, dan baris `✅ Hasil pascaproses: N` memberikan totalnya. `salin hasil` menyalin semua baris, hingga 100000 baris, masing-masing hingga 10000 karakter.
+- **Batas yang sama berlaku untuk node** seperti di **Cari node**: hingga 1000 node per halaman.
+- **Kode diperiksa saat Anda mengetik.** Kesalahan sintaksis ditampilkan di bawah kolom, dan pencarian tidak dimulai selama kesalahan itu ada.
+- **Kesalahan saat kode berjalan** (misalnya `found[0].node.foo.bar`) menghentikan pencarian dan ditampilkan di konsol.
+- **Kode boleh berjalan paling lama 30 detik.** Proses yang lebih lama dihentikan dengan pesan.
+- **Memori.** Node dari setiap halaman yang ditemukan disimpan di memori hingga pencarian selesai. Di situs yang sangat besar dengan kueri yang cocok hampir di semua halaman, ini bisa memakai banyak memori; gunakan kueri yang lebih sempit dalam kasus itu.
+- **Kode tidak dapat mengakses jaringan.** Kode berjalan di halaman terpisah milik ekstensi tanpa akses ke internet atau ke situs.
 
 ## Mencari dari menu halaman
 
@@ -150,7 +218,7 @@ Konsol menampilkan satu baris per pemeriksaan dengan jumlah halaman yang bermasa
 - tidak ada tautan canonical, bahasa halaman (`html lang`), atau meta tag viewport;
 - gambar tanpa teks alt, tautan tanpa teks, sumber daya yang dimuat melalui `http://`.
 
-Tombol `tampilkan halaman` pada baris menjalankan pencarian biasa untuk masalah itu: halaman muncul di konsol dan di baris **Hasil**, tempat Anda dapat membuka, menyalin, atau mengekspornya. Kueri pemeriksaan dimasukkan ke kolom pencarian, sehingga Anda dapat melihat cara kerjanya dan mengubahnya.
+Tombol `tampilkan halaman` pada baris menjalankan pencarian biasa untuk masalah itu: halaman muncul di konsol, tempat tombol di bagian akhirnya memungkinkan Anda membuka, menyalin, atau mengekspornya. Kueri pemeriksaan dimasukkan ke kolom pencarian, sehingga Anda dapat melihat cara kerjanya dan mengubahnya.
 
 ## Laporan dan menghapus halaman tersimpan
 
@@ -167,6 +235,7 @@ Tombol roda gigi di sudut panel membuka pengaturan:
 - **Beri tahu saat pemindaian selesai** — menampilkan notifikasi sistem di akhir pemindaian. Chrome meminta izin Anda satu kali, saat Anda mengaktifkannya.
 - **Sembunyikan pesan selamat datang** — panduan singkat tidak lagi ditampilkan di konsol saat panel dibuka. Tombol **Jangan tampilkan pesan ini lagi** di bawah panduan singkat melakukan hal yang sama.
 - **Riwayat pencarian** — tombol `Hapus` menghapus semua kueri yang diingat.
+- **Fitur eksperimental** — sakelar untuk [Cari node dan Pascaproses](#fitur-eksperimental). Keduanya nonaktif secara default.
 - Tautan ke panduan ini, ke Kebijakan privasi, dan ke daftar perubahan.
 
 ## Kueri yang berguna
@@ -217,3 +286,6 @@ Selengkapnya: [Kebijakan privasi](https://lecosson.github.io/001-green-pi-policy
 | Kolom kueri berwarna merah | Selektor, ekspresi, atau pola mengandung kesalahan: baca pesan di bawah kolom. |
 | `⚠ Sibuk: …` | Operasi lain sedang berjalan. Tunggu sampai selesai atau tekan `Hentikan tindakan`. |
 | Banyak baris `⚠ HTTP 429` saat pemindaian | Situs membatasi permintaan. Perbesar jeda di [Pengaturan](#pengaturan) lalu pindai lagi. |
+| `❌ Kode pascaproses gagal: …` | Kode mengandung kesalahan; pesan menunjukkan yang mana. Perbaiki kode lalu cari lagi. |
+| `❌ Kode pascaproses berjalan lebih dari 30 dtk dan dihentikan` | Kode berjalan terlalu lama, biasanya karena loop yang tidak pernah berhenti. Sederhanakan. |
+| Kotak centang **Pascaproses** di Pengaturan berwarna abu-abu | Aktifkan **Cari node** terlebih dahulu. |

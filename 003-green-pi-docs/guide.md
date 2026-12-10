@@ -62,9 +62,8 @@ The panel always works with the site of the active tab. Switch to another tab an
 | 1 | **Actions** | `scan site`, `SEO audit`, `report`, `clear log`, `interrupt action` |
 | 2 | **Status**, **Site**, **Last scan**, **Scanned** | What the extension is doing, the site of the active tab, when it was scanned and how many pages are saved |
 | 3 | **Search** | The list of search types, the query field and the `search` button |
-| 4 | **Results** | Buttons for the found pages; the row appears when something is found |
-| 5 | Console | Progress messages and the found pages |
-| 6 | Settings | The gear button in the corner |
+| 4 | Console | Progress messages, the found pages and, after a search that found something, the buttons for the results at the end |
+| 5 | Settings | The gear button in the corner |
 
 In a narrow panel the controls are at the top and the console is below. Make the panel wide and they stand side by side.
 
@@ -106,7 +105,8 @@ Details:
 - **text** and **source** ignore the letter case: `Price` finds `price` and `PRICE`. Regular expressions ignore the case too.
 - **The query is checked as you type.** A wrong CSS selector, XPath expression or regular expression is highlighted in red with an explanation, and the search does not start.
 - **The query stays in the field when you change the type.** Typed a text and want to look for it in the source? Just switch the type.
-- **Every found page is one line in the console**: the link, the title and the number of matches in brackets. A click on the link opens the page in a new tab. After a **text** search the link scrolls the opened page to the found words.
+- **Every found page takes two lines in the console**: the link, and under it the title and the number of matches in brackets. A long link or title is cut off with an ellipsis. A click on the link opens the page in a new tab. After a **text** search the link scrolls the opened page to the found words.
+- **CSS and XPath can show the elements themselves.** This is an experimental function, see [Experimental features](#experimental-features). With it on, the **Search nodes** checkbox appears under the search row.
 - **Keep the panel open while searching.** Closing it stops the search.
 
 ### Search history
@@ -117,7 +117,7 @@ To remove one query, click the cross in its row or highlight the row and press S
 
 ## Work with the results
 
-When a search finds something, the **Results** row appears:
+When a search finds something, the buttons for the results appear at the end of the console, under the found pages:
 
 | Button | What it does |
 |--------|--------------|
@@ -125,8 +125,76 @@ When a search finds something, the **Results** row appears:
 | `copy urls` | Copies the addresses, one per line. |
 | `copy table` | Copies a table: title, matches, address. Paste it into a document or a spreadsheet and it stays a table. |
 | `export csv` | Downloads `search-results.csv`. |
+| `copy nodes` | Only after a search with **Search nodes** on: copies all found nodes of all pages, one per line. |
+| `copy result` | Only after a search with **Postprocess** on: copies the result of your code, one item per line. |
 
-The results stay until the next search, the next scan or a switch to another site.
+The buttons stay at the end of the console until the next search, the next scan, a click on `clear log` or a switch to another site.
+
+## Experimental features
+
+Two functions are experimental. Both are off by default. Turn them on in [Settings](#settings), in the section **Experimental features**:
+
+- **Search nodes** — the **Search nodes** checkbox under the search row, for CSS and XPath only;
+- **Postprocess** — the **Postprocess** checkbox, which can be turned on only when **Search nodes** is on. Turning **Search nodes** off turns **Postprocess** off too.
+
+Experimental functions may change or be removed in later versions.
+
+### Search nodes
+
+With the **Search nodes** checkbox on, the console lists the found elements (nodes) under every found page:
+
+- an element is shown as its HTML, for example `<a href="/about">About</a>`;
+- for XPath an attribute gives its value, for example `https://example.com` for `//a/@href`, and a text node gives its text;
+- each element is one line; a long one is cut off with an ellipsis in the console and shown in full in `copy nodes`, `copy table` and the CSV file;
+- the console shows the first 10 elements of a page, and says how many more there are.
+
+**Limits — please read them.** A search can find a great many nodes (for example, `div` on a big page), so the extension keeps the result within these limits:
+
+- **up to 1000 nodes per page** — the rest of a page's nodes are not kept;
+- **each node is up to 10000 characters** — a longer node is cut off with an ellipsis;
+- in the console, the first 10 nodes of a page are shown, each cut to 500 characters.
+
+With the checkbox on, `copy table` and the CSV file contain one row per node, and the page data is repeated in each row.
+
+### Postprocess
+
+**Postprocess** lets you write your own JavaScript that processes all found nodes at once, after the search has checked every page. Its result replaces the list of nodes.
+
+Write only the body of the function in the text field. The extension wraps it like this:
+
+```
+function postprocess(found) {
+    ...your code...
+}
+```
+
+`found` is an array of objects `{ url, node }`: the address of the page and one node found on it. The array holds the nodes of all found pages, in the order of the pages. Whatever the function returns (`return`) is the result. A result that is not an array counts as one item.
+
+Examples:
+
+```
+return found.map(({url, node}) => url + " " + node.outerHTML);
+```
+
+```
+return [...new Set(found.map(({node}) => node.outerHTML))];
+```
+
+```
+return found.map(({url}) => url);
+```
+
+What you should know:
+
+- **The code runs once**, when the search has finished, over the nodes of all pages.
+- **Compare strings, not nodes.** Two nodes with the same HTML are two different objects for the code, so a `Set` of nodes does not remove duplicates. Use `node.outerHTML` (or `node.value` for an attribute) instead.
+- **The result is shown after the list of pages**: the console shows the first 10 lines of it, and the line `✅ Postprocess result: N` gives the total. `copy result` copies all lines, up to 100000 lines of up to 10000 characters each.
+- **The same limits apply** to the nodes as in **Search nodes**: up to 1000 nodes per page.
+- **The code is checked as you type.** A syntax error is shown under the field, and the search does not start while it is there.
+- **An error while the code runs** (for example, `found[0].node.foo.bar`) stops the search and is shown in the console.
+- **The code may run for at most 30 seconds.** A longer run is stopped with a message.
+- **Memory.** The nodes of every found page are kept in memory until the search has finished. On a very large site with a query that matches almost every page, this can use a lot of memory; use a narrower query in that case.
+- **The code cannot reach the network.** It runs in a separate page of the extension with no access to the internet or to the site.
 
 ## Search from the page menu
 
@@ -155,7 +223,7 @@ The console shows one line per check with the number of pages that have the prob
 - there is no canonical link, no page language (`html lang`) or no viewport meta tag;
 - images without alt text, links without text, resources loaded over `http://`.
 
-The `show pages` button in a line runs the usual search for that problem: the pages appear in the console and in the **Results** row, where you can open, copy or export them. The query of the check is put into the search field, so you can see how it works and change it.
+The `show pages` button in a line runs the usual search for that problem: the pages appear in the console, where the buttons at its end let you open, copy or export them. The query of the check is put into the search field, so you can see how it works and change it.
 
 ## Report and deleting saved pages
 
@@ -172,6 +240,7 @@ The gear button in the corner of the panel opens the settings:
 - **Notify when a scan is finished** — shows a system notification at the end of a scan. Chrome asks for your permission once, when you turn it on.
 - **Hide the welcome message** — the quick start is no longer printed to the console when the panel opens. The same is done by the button **Don't show this message again** under the quick start.
 - **Search history** — the `clear` button removes all remembered queries.
+- **Experimental features** — the switches for [Search nodes and Postprocess](#experimental-features). Both are off by default.
 - Links to this guide, to the Privacy policy and to the list of changes.
 
 ## Useful queries
@@ -222,3 +291,6 @@ Details: [Privacy Policy](https://lecosson.github.io/001-green-pi-policy/). What
 | The query field is red | The selector, expression or pattern has a mistake: read the message under the field. |
 | `⚠ Busy: …` | Another operation is running. Wait for it or press `interrupt action`. |
 | Many `⚠ HTTP 429` lines during a scan | The site limits requests. Increase the pause in [Settings](#settings) and scan again. |
+| `❌ The postprocess code failed: …` | The code has an error. The message shows which one. Fix the code and search again. |
+| `❌ The postprocess code ran longer than 30 s and was stopped` | The code runs too long, usually a loop that never ends. Simplify it. |
+| The **Postprocess** checkbox in Settings is grey | Turn on **Search nodes** first. |

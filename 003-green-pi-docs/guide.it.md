@@ -57,9 +57,8 @@ Il pannello lavora sempre con il sito della scheda attiva. Se passi a un'altra s
 | 1 | **Azioni** | `Scansiona sito`, `Audit SEO`, `Report`, `Svuota log`, `Interrompi` |
 | 2 | **Stato**, **Sito**, **Ultima scansione**, **Scansionate** | Che cosa sta facendo l'estensione, il sito della scheda attiva, quando è stato scansionato e quante pagine sono salvate |
 | 3 | **Ricerca** | L'elenco dei tipi di ricerca, il campo della query e il pulsante `Cerca` |
-| 4 | **Risultati** | I pulsanti per le pagine trovate; la riga compare quando viene trovato qualcosa |
-| 5 | Console | I messaggi di avanzamento e le pagine trovate |
-| 6 | Impostazioni | Il pulsante con l'ingranaggio nell'angolo |
+| 4 | Console | I messaggi di avanzamento, le pagine trovate e, dopo una ricerca con risultati, in fondo i pulsanti per i risultati |
+| 5 | Impostazioni | Il pulsante con l'ingranaggio nell'angolo |
 
 In un pannello stretto i comandi stanno in alto e la console sotto. Se allarghi il pannello, si dispongono uno accanto all'altra.
 
@@ -101,7 +100,8 @@ Dettagli:
 - **testo** e **sorgente** non distinguono maiuscole e minuscole: `Price` trova `price` e `PRICE`. Lo stesso vale per le espressioni regolari.
 - **La query viene controllata mentre scrivi.** Un selettore CSS, un'espressione XPath o un'espressione regolare sbagliati vengono evidenziati in rosso con una spiegazione, e la ricerca non parte.
 - **La query resta nel campo quando cambi tipo.** Hai scritto un testo e vuoi cercarlo nel sorgente? Basta cambiare tipo.
-- **Ogni pagina trovata è una riga nella console**: il link, il titolo e il numero di corrispondenze tra parentesi. Un clic sul link apre la pagina in una nuova scheda. Dopo una ricerca di tipo **testo**, il link fa scorrere la pagina aperta fino alle parole trovate.
+- **Ogni pagina trovata occupa due righe nella console**: il link e, sotto, il titolo e il numero di corrispondenze tra parentesi. Un link o un titolo lungo viene troncato con i puntini di sospensione. Un clic sul link apre la pagina in una nuova scheda. Dopo una ricerca di tipo **testo**, il link fa scorrere la pagina aperta fino alle parole trovate.
+- **CSS e XPath possono mostrare gli elementi stessi.** È una funzione sperimentale, vedi [Funzioni sperimentali](#funzioni-sperimentali). Quando è attiva, sotto la riga di ricerca compare la casella **Cerca nodi**.
 - **Tieni aperto il pannello durante la ricerca.** Se lo chiudi, la ricerca si ferma.
 
 ### Cronologia delle ricerche
@@ -112,7 +112,7 @@ Per rimuovere una query, fai clic sulla croce nella sua riga oppure evidenzia la
 
 ## Lavorare con i risultati
 
-Quando una ricerca trova qualcosa, compare la riga **Risultati**:
+Quando una ricerca trova qualcosa, i pulsanti per i risultati compaiono in fondo alla console, sotto le pagine trovate:
 
 | Pulsante | Che cosa fa |
 |----------|-------------|
@@ -120,8 +120,76 @@ Quando una ricerca trova qualcosa, compare la riga **Risultati**:
 | `Copia URL` | Copia gli indirizzi, uno per riga. |
 | `Copia tabella` | Copia una tabella: titolo, corrispondenze, indirizzo. Incollala in un documento o in un foglio di calcolo e resterà una tabella. |
 | `Esporta CSV` | Scarica `search-results.csv`. |
+| `copia nodi` | Solo dopo una ricerca con **Cerca nodi** attiva: copia tutti i nodi trovati di tutte le pagine, uno per riga. |
+| `copia risultato` | Solo dopo una ricerca con **Postprocessing** attivo: copia il risultato del tuo codice, un elemento per riga. |
 
-I risultati restano fino alla ricerca successiva, alla scansione successiva o al passaggio a un altro sito.
+I pulsanti restano in fondo alla console fino alla ricerca successiva, alla scansione successiva, a un clic su `Svuota log` o al passaggio a un altro sito.
+
+## Funzioni sperimentali
+
+Due funzioni sono sperimentali. Entrambe sono disattivate per impostazione predefinita. Attivale in [Impostazioni](#impostazioni), nella sezione **Funzioni sperimentali**:
+
+- **Cerca nodi** — la casella **Cerca nodi** sotto la riga di ricerca, solo per CSS e XPath;
+- **Postprocessing** — la casella **Postprocessing**, attivabile solo quando **Cerca nodi** è attiva. Disattivando **Cerca nodi** si disattiva anche **Postprocessing**.
+
+Le funzioni sperimentali possono cambiare o essere rimosse nelle versioni successive.
+
+### Cerca nodi
+
+Con la casella **Cerca nodi** attiva, la console elenca sotto ogni pagina trovata gli elementi trovati (nodi):
+
+- un elemento viene mostrato come il suo HTML, per esempio `<a href="/about">About</a>`;
+- per XPath un attributo mostra il suo valore, per esempio `https://example.com` per `//a/@href`, e un nodo di testo mostra il suo testo;
+- ogni elemento occupa una riga; un elemento lungo viene troncato con i puntini di sospensione nella console e mostrato per intero in `copia nodi`, `copia tabella` e nel file CSV;
+- la console mostra i primi 10 elementi di una pagina e indica quanti ce ne sono in più.
+
+**Limiti — leggili.** Una ricerca può trovare moltissimi nodi (per esempio `div` su una pagina grande), quindi l'estensione mantiene il risultato entro questi limiti:
+
+- **fino a 1000 nodi per pagina** — i nodi restanti della pagina non vengono conservati;
+- **ogni nodo fino a 10000 caratteri** — un nodo più lungo viene troncato con i puntini di sospensione;
+- nella console vengono mostrati i primi 10 nodi di una pagina, ciascuno troncato a 500 caratteri.
+
+Con la casella attiva, `copia tabella` e il file CSV contengono una riga per nodo, e i dati della pagina si ripetono in ogni riga.
+
+### Postprocessing
+
+**Postprocessing** ti permette di scrivere un tuo JavaScript che elabora tutti i nodi trovati in una volta sola, dopo che la ricerca ha controllato ogni pagina. Il suo risultato sostituisce l'elenco dei nodi.
+
+Scrivi nel campo di testo solo il corpo della funzione. L'estensione lo racchiude così:
+
+```
+function postprocess(found) {
+    ...your code...
+}
+```
+
+`found` è un array di oggetti `{ url, node }`: l'indirizzo della pagina e un nodo trovato su di essa. L'array contiene i nodi di tutte le pagine trovate, nell'ordine delle pagine. Qualunque cosa la funzione restituisca (`return`) è il risultato. Un risultato che non è un array conta come un solo elemento.
+
+Esempi:
+
+```
+return found.map(({url, node}) => url + " " + node.outerHTML);
+```
+
+```
+return [...new Set(found.map(({node}) => node.outerHTML))];
+```
+
+```
+return found.map(({url}) => url);
+```
+
+Da sapere:
+
+- **Il codice viene eseguito una sola volta**, al termine della ricerca, sui nodi di tutte le pagine.
+- **Confronta stringhe, non nodi.** Due nodi con lo stesso HTML sono due oggetti diversi per il codice, quindi un `Set` di nodi non elimina i duplicati. Usa invece `node.outerHTML` (o `node.value` per un attributo).
+- **Il risultato viene mostrato dopo l'elenco delle pagine**: la console mostra le prime 10 righe e la riga `✅ Risultato del postprocessing: N` ne indica il totale. `copia risultato` copia tutte le righe, fino a 100000 righe di al massimo 10000 caratteri ciascuna.
+- **Gli stessi limiti valgono per i nodi di Cerca nodi**: fino a 1000 nodi per pagina.
+- **Il codice viene controllato mentre scrivi.** Un errore di sintassi viene mostrato sotto il campo, e la ricerca non parte finché è presente.
+- **Un errore durante l'esecuzione** (per esempio `found[0].node.foo.bar`) interrompe la ricerca e viene mostrato nella console.
+- **Il codice può essere eseguito per al massimo 30 secondi.** Un'esecuzione più lunga viene interrotta con un messaggio.
+- **Memoria.** I nodi di ogni pagina trovata restano in memoria fino al termine della ricerca. Su un sito molto grande con una query che corrisponde quasi a tutte le pagine, questo può occupare molta memoria; in quel caso usa una query più restrittiva.
+- **Il codice non può raggiungere la rete.** Viene eseguito in una pagina separata dell'estensione, senza accesso a internet né al sito.
 
 ## Ricerca dal menu della pagina
 
@@ -150,7 +218,7 @@ La console mostra una riga per ogni controllo con il numero di pagine che presen
 - manca il link canonical, la lingua della pagina (`html lang`) o il meta tag viewport;
 - immagini senza testo alt, link senza testo, risorse caricate tramite `http://`.
 
-Il pulsante `mostra pagine` nella riga avvia la normale ricerca di quel problema: le pagine compaiono nella console e nella riga **Risultati**, dove puoi aprirle, copiarle o esportarle. La query del controllo viene inserita nel campo di ricerca, così puoi vedere come funziona e modificarla.
+Il pulsante `mostra pagine` nella riga avvia la normale ricerca di quel problema: le pagine compaiono nella console, dove i pulsanti alla fine ti permettono di aprirle, copiarle o esportarle. La query del controllo viene inserita nel campo di ricerca, così puoi vedere come funziona e modificarla.
 
 ## Report ed eliminazione delle pagine salvate
 
@@ -167,6 +235,7 @@ Il pulsante con l'ingranaggio nell'angolo del pannello apre le impostazioni:
 - **Avvisa al termine della scansione** — mostra una notifica di sistema alla fine della scansione. Chrome ti chiede l'autorizzazione una sola volta, quando attivi l'opzione.
 - **Nascondi il messaggio di benvenuto** — la guida rapida non viene più mostrata nella console all'apertura del pannello. Lo stesso fa il pulsante **Non mostrare più questo messaggio** sotto la guida rapida.
 - **Cronologia delle ricerche** — il pulsante `Cancella` rimuove tutte le query memorizzate.
+- **Funzioni sperimentali** — gli interruttori di [Cerca nodi e Postprocessing](#funzioni-sperimentali). Entrambi sono disattivati per impostazione predefinita.
 - I link a questa guida, all'Informativa sulla privacy e all'elenco delle novità.
 
 ## Query utili
@@ -217,3 +286,6 @@ Dettagli: [Informativa sulla privacy](https://lecosson.github.io/001-green-pi-po
 | Il campo della query è rosso | Il selettore, l'espressione o il modello contiene un errore: leggi il messaggio sotto il campo. |
 | `⚠ Occupato: …` | È in corso un'altra operazione. Attendi che finisca o premi `Interrompi`. |
 | Molte righe `⚠ HTTP 429` durante una scansione | Il sito limita le richieste. Aumenta la pausa nelle [Impostazioni](#impostazioni) e ripeti la scansione. |
+| `❌ Il codice di postprocessing ha un errore: …` | Il codice contiene un errore; il messaggio indica quale. Correggi il codice e ripeti la ricerca. |
+| `❌ Il codice di postprocessing è durato più di 30 s ed è stato interrotto` | Il codice impiega troppo tempo, di solito per un ciclo che non termina mai. Semplificalo. |
+| La casella **Postprocessing** nelle Impostazioni è grigia | Attiva prima **Cerca nodi**. |

@@ -57,9 +57,8 @@ O painel sempre trabalha com o site da aba ativa. Mude para outra aba e a linha 
 | 1 | **Ações** | `Escanear site`, `Auditoria SEO`, `Relatório`, `Limpar log`, `Interromper` |
 | 2 | **Status**, **Site**, **Último escaneamento**, **Escaneadas** | O que a extensão está fazendo, o site da aba ativa, quando ele foi escaneado e quantas páginas estão salvas |
 | 3 | **Busca** | A lista de tipos de busca, o campo de consulta e o botão `Buscar` |
-| 4 | **Resultados** | Botões para as páginas encontradas; a linha aparece quando algo é encontrado |
-| 5 | Console | Mensagens de andamento e as páginas encontradas |
-| 6 | Configurações | O botão da engrenagem no canto |
+| 4 | Console | Mensagens de andamento, as páginas encontradas e, depois de uma busca com resultados, os botões de resultados no final |
+| 5 | Configurações | O botão da engrenagem no canto |
 
 Em um painel estreito, os controles ficam em cima e o console, embaixo. Alargue o painel e eles ficam lado a lado.
 
@@ -101,7 +100,8 @@ Detalhes:
 - **texto** e **código** não diferenciam maiúsculas de minúsculas: `Price` encontra `price` e `PRICE`. As expressões regulares também não diferenciam.
 - **A consulta é verificada enquanto você digita.** Um seletor CSS, uma expressão XPath ou uma expressão regular com erro fica destacado em vermelho, com uma explicação, e a busca não começa.
 - **A consulta permanece no campo quando você muda o tipo.** Digitou um texto e quer procurá-lo no código? É só trocar o tipo.
-- **Cada página encontrada é uma linha no console**: o link, o título e o número de ocorrências entre parênteses. Um clique no link abre a página em uma nova aba. Depois de uma busca do tipo **texto**, o link rola a página aberta até as palavras encontradas.
+- **Cada página encontrada ocupa duas linhas no console**: o link e, abaixo dele, o título e o número de ocorrências entre parênteses. Um link ou título longo é cortado com reticências. Um clique no link abre a página em uma nova aba. Depois de uma busca do tipo **texto**, o link rola a página aberta até as palavras encontradas.
+- **CSS e XPath podem mostrar os próprios elementos.** Trata-se de uma função experimental, veja [Recursos experimentais](#recursos-experimentais). Com ela ativada, aparece a caixa de seleção **Buscar nós** abaixo da linha de busca.
 - **Mantenha o painel aberto durante a busca.** Se você o fechar, a busca é interrompida.
 
 ### Histórico de buscas
@@ -112,7 +112,7 @@ Para remover uma consulta, clique no xis da linha dela ou destaque a linha e pre
 
 ## Trabalhar com os resultados
 
-Quando uma busca encontra algo, aparece a linha **Resultados**:
+Quando uma busca encontra algo, os botões de resultados aparecem no final do console, abaixo das páginas encontradas:
 
 | Botão | O que faz |
 |-------|-----------|
@@ -120,8 +120,76 @@ Quando uma busca encontra algo, aparece a linha **Resultados**:
 | `Copiar URLs` | Copia os endereços, um por linha. |
 | `Copiar tabela` | Copia uma tabela: título, ocorrências, endereço. Cole em um documento ou em uma planilha e ela continua sendo uma tabela. |
 | `Exportar CSV` | Baixa o arquivo `search-results.csv`. |
+| `copiar nós` | Somente após uma busca com **Buscar nós** ativada: copia todos os nós encontrados de todas as páginas, um por linha. |
+| `copiar resultado` | Somente após uma busca com **Pós-processamento** ativada: copia o resultado do seu código, um item por linha. |
 
-Os resultados ficam disponíveis até a próxima busca, o próximo escaneamento ou a mudança para outro site.
+Os botões ficam no final do console até a próxima busca, o próximo escaneamento, um clique em `Limpar log` ou a mudança para outro site.
+
+## Recursos experimentais
+
+Duas funções são experimentais. Ambas vêm desativadas por padrão. Ative-as em [Configurações](#configurações), na seção **Recursos experimentais**:
+
+- **Buscar nós** — a caixa de seleção **Buscar nós** abaixo da linha de busca, somente para CSS e XPath;
+- **Pós-processamento** — a caixa de seleção **Pós-processamento**, que só pode ser ativada quando **Buscar nós** estiver ativada. Desativar **Buscar nós** também desativa **Pós-processamento**.
+
+As funções experimentais podem mudar ou ser removidas em versões futuras.
+
+### Buscar nós
+
+Com a caixa **Buscar nós** ativada, o console lista os elementos encontrados (nós) abaixo de cada página encontrada:
+
+- um elemento aparece como o seu HTML, por exemplo `<a href="/about">About</a>`;
+- para XPath, um atributo mostra o seu valor, por exemplo `https://example.com` para `//a/@href`, e um nó de texto mostra o seu texto;
+- cada elemento ocupa uma linha; um elemento longo é cortado com reticências no console e aparece completo em `copiar nós`, `Copiar tabela` e no arquivo CSV;
+- o console mostra os primeiros 10 elementos de uma página e informa quantos outros há.
+
+**Limites — leia com atenção.** Uma busca pode encontrar um número enorme de nós (por exemplo, `div` em uma página grande), por isso a extensão mantém o resultado dentro destes limites:
+
+- **até 1000 nós por página** — os demais nós da página não são guardados;
+- **cada nó tem até 10000 caracteres** — um nó maior é cortado com reticências;
+- no console, são mostrados os primeiros 10 nós de cada página, cada um cortado em 500 caracteres.
+
+Com a caixa ativada, `Copiar tabela` e o arquivo CSV têm uma linha por nó, e os dados da página se repetem em cada linha.
+
+### Pós-processamento
+
+**Pós-processamento** permite escrever o seu próprio JavaScript para processar de uma vez todos os nós encontrados, depois que a busca verificou cada página. O resultado dele substitui a lista de nós.
+
+No campo de texto, escreva somente o corpo da função. A extensão a envolve assim:
+
+```
+function postprocess(found) {
+    ...your code...
+}
+```
+
+`found` é uma matriz de objetos `{ url, node }`: o endereço da página e um nó encontrado nela. A matriz contém os nós de todas as páginas encontradas, na ordem das páginas. O que a função devolver (`return`) é o resultado. Um resultado que não seja uma matriz conta como um item.
+
+Exemplos:
+
+```
+return found.map(({url, node}) => url + " " + node.outerHTML);
+```
+
+```
+return [...new Set(found.map(({node}) => node.outerHTML))];
+```
+
+```
+return found.map(({url}) => url);
+```
+
+O que você deve saber:
+
+- **O código roda uma vez**, quando a busca termina, sobre os nós de todas as páginas.
+- **Compare strings, não nós.** Dois nós com o mesmo HTML são dois objetos diferentes para o código, então um `Set` de nós não remove duplicatas. Use `node.outerHTML` (ou `node.value` para um atributo).
+- **O resultado aparece depois da lista de páginas**: o console mostra as primeiras 10 linhas dele, e a linha `✅ Resultado do pós-processamento: N` informa o total. `copiar resultado` copia todas as linhas, até 100000 linhas de até 10000 caracteres cada.
+- **Valem os mesmos limites** dos nós em **Buscar nós**: até 1000 nós por página.
+- **O código é verificado enquanto você digita.** Um erro de sintaxe aparece sob o campo, e a busca não começa enquanto ele estiver lá.
+- **Um erro durante a execução** (por exemplo, `found[0].node.foo.bar`) interrompe a busca e é mostrado no console.
+- **O código pode rodar por no máximo 30 segundos.** Uma execução mais longa é interrompida com uma mensagem.
+- **Memória.** Os nós de cada página encontrada ficam na memória até a busca terminar. Num site muito grande, com uma consulta que combina com quase todas as páginas, isso pode usar muita memória; nesse caso, use uma consulta mais restrita.
+- **O código não tem acesso à rede.** Ele roda numa página separada da extensão, sem acesso à internet nem ao site.
 
 ## Buscar pelo menu da página
 
@@ -150,7 +218,7 @@ A consola mostra uma linha por verificação com o número de páginas que têm 
 - falta o link canonical, o idioma da página (`html lang`) ou a meta tag viewport;
 - imagens sem texto alt, links sem texto, recursos carregados por `http://`.
 
-O botão `mostrar páginas` numa linha executa a pesquisa habitual desse problema: as páginas aparecem na consola e na linha **Resultados**, onde pode abri-las, copiá-las ou exportá-las. A consulta da verificação é colocada no campo de pesquisa, para que veja como funciona e a possa alterar.
+O botão `mostrar páginas` numa linha executa a pesquisa habitual desse problema: as páginas aparecem na consola, onde os botões no fim permitem abri-las, copiá-las ou exportá-las. A consulta da verificação é colocada no campo de pesquisa, para que veja como funciona e a possa alterar.
 
 ## Relatório e exclusão de páginas salvas
 
@@ -167,6 +235,7 @@ O botão da engrenagem no canto do painel abre as configurações:
 - **Avisar quando o escaneamento terminar**: mostra uma notificação do sistema ao final do escaneamento. O Chrome pede sua permissão uma única vez, quando você ativa a opção.
 - **Ocultar a mensagem de boas-vindas**: o guia rápido deixa de ser exibido no console quando o painel é aberto. O botão **Não mostrar esta mensagem novamente**, abaixo do guia rápido, faz o mesmo.
 - **Histórico de buscas**: o botão `Limpar` remove todas as consultas memorizadas.
+- **Recursos experimentais** — as chaves para [Buscar nós e Pós-processamento](#recursos-experimentais). Ambas vêm desativadas por padrão.
 - Links para este guia, para a Política de privacidade e para a lista de mudanças.
 
 ## Consultas úteis
@@ -217,3 +286,6 @@ Detalhes: [Política de privacidade](https://lecosson.github.io/001-green-pi-pol
 | O campo de consulta está vermelho | O seletor, a expressão ou o padrão tem um erro: leia a mensagem abaixo do campo. |
 | `⚠ Ocupado: …` | Outra operação está em andamento. Aguarde o término dela ou clique em `Interromper`. |
 | Muitas linhas `⚠ HTTP 429` durante um escaneamento | O site limita as requisições. Aumente a pausa em [Configurações](#configurações) e escaneie de novo. |
+| `❌ Falha no código de pós-processamento: …` | O código tem um erro. A mensagem mostra qual. Corrija o código e busque de novo. |
+| `❌ O código de pós-processamento executou por mais de 30 s e foi interrompido` | O código roda tempo demais, geralmente um laço que nunca termina. Simplifique-o. |
+| A caixa **Pós-processamento** nas configurações está cinza | Ative primeiro **Buscar nós**. |

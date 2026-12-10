@@ -57,9 +57,8 @@ Panel her zaman etkin sekmedeki siteyle çalışır. Başka bir sekmeye geçtiğ
 | 1 | **İşlemler** | `Siteyi tara`, `SEO denetimi`, `Rapor`, `Günlüğü temizle`, `İşlemi durdur` |
 | 2 | **Durum**, **Site**, **Son tarama**, **Taranan** | Uzantının o anda ne yaptığı, etkin sekmedeki site, sitenin ne zaman tarandığı ve kaç sayfanın kayıtlı olduğu |
 | 3 | **Arama** | Arama türleri listesi, sorgu alanı ve `Ara` düğmesi |
-| 4 | **Sonuçlar** | Bulunan sayfalar için düğmeler; bu satır bir şey bulunduğunda görünür |
-| 5 | Konsol | İlerleme iletileri ve bulunan sayfalar |
-| 6 | Ayarlar | Köşedeki dişli düğmesi |
+| 4 | Konsol | İlerleme iletileri, bulunan sayfalar ve — sonuçlarla biten bir aramadan sonra — sonuç düğmeleri en sonda |
+| 5 | Ayarlar | Köşedeki dişli düğmesi |
 
 Dar panelde denetimler üstte, konsol alttadır. Paneli genişlettiğinizde yan yana dururlar.
 
@@ -101,7 +100,8 @@ Ayrıntılar:
 - **metin** ve **kaynak** büyük-küçük harf ayırmaz: `Price` sorgusu `price` ve `PRICE` yazımlarını da bulur. Düzenli ifadeler de harf ayrımı yapmaz.
 - **Sorgu siz yazarken denetlenir.** Hatalı bir CSS seçici, XPath ifadesi veya düzenli ifade kırmızıyla vurgulanır, açıklaması gösterilir ve arama başlamaz.
 - **Türü değiştirdiğinizde sorgu alanda kalır.** Bir metin yazdınız ve onu kaynakta mı aramak istiyorsunuz? Türü değiştirmeniz yeterli.
-- **Bulunan her sayfa konsolda bir satırdır**: bağlantı, başlık ve parantez içinde eşleşme sayısı. Bağlantıya tıkladığınızda sayfa yeni sekmede açılır. **metin** aramasından sonra açılan sayfa bulunan sözcüklere kaydırılır.
+- **Bulunan her sayfa konsolda iki satır kaplar**: bağlantı, altında da başlık ve parantez içinde eşleşme sayısı. Uzun bir bağlantı veya başlık üç noktayla kısaltılır. Bağlantıya tıkladığınızda sayfa yeni sekmede açılır. **metin** aramasından sonra açılan sayfa bulunan sözcüklere kaydırılır.
+- **CSS ve XPath öğelerin kendisini gösterebilir.** Bu deneysel bir özelliktir, bkz. [Deneysel özellikler](#deneysel-özellikler). Açıkken arama satırının altında **Düğüm ara** kutusu görünür.
 - **Arama sürerken paneli açık tutun.** Paneli kapatmak aramayı durdurur.
 
 ### Arama geçmişi
@@ -112,7 +112,7 @@ Tek bir sorguyu kaldırmak için satırındaki çarpıya tıklayın veya satır�
 
 ## Sonuçlarla çalışma
 
-Arama bir şey bulduğunda **Sonuçlar** satırı görünür:
+Arama bir şey bulduğunda, sonuç düğmeleri konsolun en sonunda, bulunan sayfaların altında görünür:
 
 | Düğme | Ne yapar |
 |-------|----------|
@@ -120,8 +120,76 @@ Arama bir şey bulduğunda **Sonuçlar** satırı görünür:
 | `URL'leri kopyala` | Adresleri her satıra bir tane olacak şekilde kopyalar. |
 | `Tabloyu kopyala` | Bir tablo kopyalar: başlık, eşleşme, adres. Bir belgeye veya hesap tablosuna yapıştırdığınızda tablo olarak kalır. |
 | `CSV olarak indir` | `search-results.csv` dosyasını indirir. |
+| `düğümleri kopyala` | Yalnızca **Düğüm ara** açıkken yapılan aramadan sonra: bulunan tüm sayfaların tüm düğümlerini her satıra bir tane olacak şekilde kopyalar. |
+| `sonucu kopyala` | Yalnızca **Son işleme** açıkken yapılan aramadan sonra: kodunuzun sonucunu her satıra bir öğe olacak şekilde kopyalar. |
 
-Sonuçlar bir sonraki aramaya, bir sonraki taramaya veya başka bir siteye geçene kadar kalır.
+Bu düğmeler, bir sonraki arama, bir sonraki tarama, `Günlüğü temizle` düğmesine tıklama ya da başka bir siteye geçiş yapılana kadar konsolun en sonunda kalır.
+
+## Deneysel özellikler
+
+İki özellik deneyseldir. İkisi de varsayılan olarak kapalıdır. Bunları [Ayarlar](#ayarlar) bölümünde, **Deneysel özellikler** kısmından açın:
+
+- **Düğüm ara** — arama satırının altındaki **Düğüm ara** kutusu, yalnızca CSS ve XPath için;
+- **Son işleme** — **Son işleme** kutusu, yalnızca **Düğüm ara** açıkken etkinleştirilebilir. **Düğüm ara** kapatılırsa **Son işleme** de kapanır.
+
+Deneysel özellikler sonraki sürümlerde değişebilir veya kaldırılabilir.
+
+### Düğüm ara
+
+**Düğüm ara** kutusu açıkken konsol, bulunan her sayfanın altında bulunan öğeleri (düğümleri) listeler:
+
+- bir öğe kendi HTML'i olarak gösterilir, örneğin `<a href="/about">About</a>`;
+- XPath için bir öznitelik değerini gösterir, örneğin `//a/@href` için `https://example.com`; bir metin düğümü ise metnini gösterir;
+- her öğe tek satırdır; uzun bir öğe konsolda üç noktayla kısaltılır, ancak `düğümleri kopyala`, `Tabloyu kopyala` ve CSV dosyasında tam olarak gösterilir;
+- konsol, bir sayfanın ilk 10 öğesini gösterir ve kaç tane daha olduğunu belirtir.
+
+**Sınırlar — lütfen okuyun.** Bir arama çok sayıda düğüm bulabilir (örneğin büyük bir sayfada `div`), bu yüzden uzantı sonucu şu sınırlar içinde tutar:
+
+- **sayfa başına en fazla 1000 düğüm** — sayfanın geri kalan düğümleri tutulmaz;
+- **her düğüm en fazla 10000 karakter** — daha uzun bir düğüm üç noktayla kısaltılır;
+- konsolda her sayfanın ilk 10 düğümü gösterilir; her biri 500 karaktere kırpılır.
+
+Kutu açıkken `Tabloyu kopyala` ve CSV dosyası her düğüm için bir satır içerir ve sayfa verileri her satırda tekrar eder.
+
+### Son işleme
+
+**Son işleme**, arama her sayfayı denetledikten sonra bulunan bütün düğümleri tek seferde işleyen kendi JavaScript kodunuzu yazmanızı sağlar. Sonucu, düğümlerin listesinin yerini alır.
+
+Metin alanına yalnızca fonksiyonun gövdesini yazın. Uzantı onu şöyle sarar:
+
+```
+function postprocess(found) {
+    ...your code...
+}
+```
+
+`found`, `{ url, node }` nesnelerinden oluşan bir dizidir: sayfanın adresi ve orada bulunan bir düğüm. Dizi, bulunan bütün sayfaların düğümlerini sayfaların sırasıyla içerir. Fonksiyonun döndürdüğü değer (`return`) sonuçtur. Dizi olmayan bir sonuç tek bir öğe sayılır.
+
+Örnekler:
+
+```
+return found.map(({url, node}) => url + " " + node.outerHTML);
+```
+
+```
+return [...new Set(found.map(({node}) => node.outerHTML))];
+```
+
+```
+return found.map(({url}) => url);
+```
+
+Bilmeniz gerekenler:
+
+- **Kod bir kez çalışır**: arama bittiğinde, tüm sayfaların düğümleri üzerinde.
+- **Düğümleri değil, dizeleri karşılaştırın.** Aynı HTML'e sahip iki düğüm kod için iki ayrı nesnedir; bu yüzden düğümlerden oluşan bir `Set` yinelenenleri kaldırmaz. Bunun yerine `node.outerHTML` kullanın (bir öznitelik için `node.value`).
+- **Sonuç, sayfa listesinden sonra gösterilir**: konsol sonucun ilk 10 satırını gösterir, `✅ Son işleme sonucu: N` satırı ise toplamı verir. `sonucu kopyala` tüm satırları kopyalar: her biri en fazla 10000 karakterli, en fazla 100000 satır.
+- **Düğümler için Düğüm ara'daki aynı sınırlar geçerlidir**: sayfa başına en fazla 1000 düğüm.
+- **Kod, siz yazarken denetlenir.** Sözdizimi hatası alanın altında gösterilir ve o hata varken arama başlamaz.
+- **Kodun çalışması sırasındaki bir hata** (örneğin `found[0].node.foo.bar`) aramayı durdurur ve konsolda gösterilir.
+- **Kod en fazla 30 saniye çalışabilir.** Daha uzun süren çalışma bir iletiyle durdurulur.
+- **Bellek.** Bulunan her sayfanın düğümleri, arama bitene kadar bellekte tutulur. Neredeyse her sayfayla eşleşen bir sorgu içeren çok büyük bir sitede bu çok bellek kullanabilir; böyle bir durumda daha dar bir sorgu kullanın.
+- **Kod ağa erişemez.** Uzantının ayrı bir sayfasında çalışır; internete de siteye de erişimi yoktur.
 
 ## Sayfa menüsünden arama
 
@@ -150,7 +218,7 @@ Konsolda her denetim için, sorunun bulunduğu sayfa sayısını gösteren bir s
 - canonical bağlantısı, sayfa dili (`html lang`) veya viewport meta etiketi yok;
 - alt metni olmayan görseller, metni olmayan bağlantılar, `http://` üzerinden yüklenen kaynaklar.
 
-Satırdaki `sayfaları göster` düğmesi o sorun için normal aramayı çalıştırır: sayfalar konsolda ve **Sonuçlar** satırında görünür; burada onları açabilir, kopyalayabilir veya dışa aktarabilirsiniz. Denetimin sorgusu arama alanına yazılır; böylece nasıl çalıştığını görebilir ve değiştirebilirsiniz.
+Satırdaki `sayfaları göster` düğmesi o sorun için normal aramayı çalıştırır: sayfalar konsolda görünür; konsolun sonundaki düğmelerle onları açabilir, kopyalayabilir veya dışa aktarabilirsiniz. Denetimin sorgusu arama alanına yazılır; böylece nasıl çalıştığını görebilir ve değiştirebilirsiniz.
 
 ## Rapor ve kayıtlı sayfaları silme
 
@@ -167,6 +235,7 @@ Panelin köşesindeki dişli düğmesi ayarları açar:
 - **Tarama bitince bildir** — tarama bittiğinde bir sistem bildirimi gösterir. Chrome, bu ayarı açtığınızda bir kez izninizi ister.
 - **Karşılama mesajını gizle** — panel açıldığında hızlı başlangıç metni artık konsola yazdırılmaz. Hızlı başlangıç metninin altındaki **Bu mesajı bir daha gösterme** düğmesi de aynı işi yapar.
 - **Arama geçmişi** — `temizle` düğmesi hatırlanan bütün sorguları kaldırır.
+- **Deneysel özellikler** — [Düğüm ara ve Son işleme](#deneysel-özellikler) anahtarları. İkisi de varsayılan olarak kapalıdır.
 - Bu kılavuzun, Gizlilik politikasının ve değişiklik listesinin bağlantıları.
 
 ## Yararlı sorgular
@@ -217,3 +286,6 @@ Ayrıntılar: [Gizlilik politikası](https://lecosson.github.io/001-green-pi-pol
 | Sorgu alanı kırmızı | Seçicide, ifadede veya kalıpta hata var: alanın altındaki iletiyi okuyun. |
 | `⚠ Meşgul: …` | Başka bir işlem sürüyor. Bitmesini bekleyin veya `İşlemi durdur` düğmesine basın. |
 | Tarama sırasında çok sayıda `⚠ HTTP 429` satırı | Site istekleri sınırlıyor. [Ayarlar](#ayarlar) bölümünden beklemeyi artırın ve yeniden tarayın. |
+| `❌ Son işleme kodu başarısız oldu: …` | Kodda bir hata var. İletide hangisi olduğu yazar. Kodu düzeltin ve yeniden arayın. |
+| `❌ Son işleme kodu 30 s'den uzun sürdü ve durduruldu` | Kod çok uzun çalışıyor, genellikle hiç bitmeyen bir döngü. Basitleştirin. |
+| Ayarlardaki **Son işleme** kutusu gri | Önce **Düğüm ara** seçeneğini açın. |

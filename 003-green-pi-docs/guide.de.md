@@ -57,9 +57,8 @@ Die Seitenleiste arbeitet immer mit der Website des aktiven Tabs. Wechseln Sie z
 | 1 | **Aktionen** | `Website scannen`, `SEO-Audit`, `Bericht`, `Protokoll leeren`, `Vorgang abbrechen` |
 | 2 | **Status**, **Website**, **Letzter Scan**, **Gescannt** | Was die Erweiterung gerade tut, die Website des aktiven Tabs, wann sie gescannt wurde und wie viele Seiten gespeichert sind |
 | 3 | **Suche** | Die Liste der Sucharten, das Eingabefeld und die Schaltfläche `Suchen` |
-| 4 | **Ergebnisse** | Schaltflächen für die gefundenen Seiten; die Zeile erscheint, sobald etwas gefunden wurde |
-| 5 | Konsole | Meldungen zum Fortschritt und die gefundenen Seiten |
-| 6 | Einstellungen | Die Zahnrad-Schaltfläche in der Ecke |
+| 4 | Konsole | Meldungen zum Fortschritt, die gefundenen Seiten und nach einer Suche mit Treffern am Ende die Schaltflächen für die Ergebnisse |
+| 5 | Einstellungen | Die Zahnrad-Schaltfläche in der Ecke |
 
 In einer schmalen Seitenleiste stehen die Bedienelemente oben und die Konsole darunter. Ziehen Sie die Seitenleiste breiter, stehen beide nebeneinander.
 
@@ -101,7 +100,8 @@ Im Einzelnen:
 - **Text** und **Quelltext** unterscheiden nicht zwischen Groß- und Kleinschreibung: `Price` findet auch `price` und `PRICE`. Das gilt auch für reguläre Ausdrücke.
 - **Die Anfrage wird schon beim Tippen geprüft.** Ein fehlerhafter CSS-Selektor, XPath-Ausdruck oder regulärer Ausdruck wird rot markiert und erklärt, und die Suche startet nicht.
 - **Die Anfrage bleibt im Feld, wenn Sie die Suchart wechseln.** Sie haben einen Text eingegeben und möchten ihn im Quelltext suchen? Wechseln Sie einfach die Suchart.
-- **Jede gefundene Seite ist eine Zeile in der Konsole**: der Link, der Titel und in Klammern die Zahl der Treffer. Ein Klick auf den Link öffnet die Seite in einem neuen Tab. Nach einer Suche vom Typ **Text** springt die geöffnete Seite zu den gefundenen Wörtern.
+- **Jede gefundene Seite belegt zwei Zeilen in der Konsole**: der Link und darunter der Titel und in Klammern die Zahl der Treffer. Ein langer Link oder Titel wird mit Auslassungspunkten gekürzt. Ein Klick auf den Link öffnet die Seite in einem neuen Tab. Nach einer Suche vom Typ **Text** springt die geöffnete Seite zu den gefundenen Wörtern.
+- **CSS und XPath können die Elemente selbst zeigen.** Diese Funktion ist experimentell, siehe [Experimentelle Funktionen](#experimentelle-funktionen). Ist sie eingeschaltet, erscheint unter der Suchzeile das Häkchen **Knoten suchen**.
 - **Lassen Sie die Seitenleiste während der Suche geöffnet.** Wenn Sie sie schließen, wird die Suche abgebrochen.
 
 ### Suchverlauf
@@ -112,7 +112,7 @@ Um eine einzelne Anfrage zu entfernen, klicken Sie auf das Kreuz in ihrer Zeile 
 
 ## Mit den Ergebnissen arbeiten
 
-Wenn eine Suche etwas findet, erscheint die Zeile **Ergebnisse**:
+Wenn eine Suche etwas findet, erscheinen die Schaltflächen für die Ergebnisse am Ende der Konsole, unter den gefundenen Seiten:
 
 | Schaltfläche | Was sie tut |
 |--------------|-------------|
@@ -120,8 +120,76 @@ Wenn eine Suche etwas findet, erscheint die Zeile **Ergebnisse**:
 | `URLs kopieren` | Kopiert die Adressen, eine pro Zeile. |
 | `Tabelle kopieren` | Kopiert eine Tabelle: Titel, Treffer, Adresse. In einem Dokument oder einer Tabellenkalkulation eingefügt, bleibt sie eine Tabelle. |
 | `CSV exportieren` | Lädt die Datei `search-results.csv` herunter. |
+| `Knoten kopieren` | Nur nach einer Suche mit eingeschaltetem **Knoten suchen**: kopiert alle gefundenen Knoten aller Seiten, einen pro Zeile. |
+| `Ergebnis kopieren` | Nur nach einer Suche mit eingeschalteter **Nachverarbeitung**: kopiert das Ergebnis Ihres Codes, ein Eintrag pro Zeile. |
 
-Die Ergebnisse bleiben bis zur nächsten Suche, bis zum nächsten Scan oder bis zum Wechsel auf eine andere Website erhalten.
+Die Schaltflächen bleiben am Ende der Konsole bis zur nächsten Suche, zum nächsten Scan, zum Klick auf `Protokoll leeren` oder zum Wechsel auf eine andere Website.
+
+## Experimentelle Funktionen
+
+Zwei Funktionen sind experimentell. Beide sind standardmäßig ausgeschaltet. Schalten Sie sie in den [Einstellungen](#einstellungen) im Abschnitt **Experimentelle Funktionen** ein:
+
+- **Knoten suchen** — das Häkchen **Knoten suchen** unter der Suchzeile, nur für CSS und XPath;
+- **Nachverarbeitung** — das Häkchen **Nachverarbeitung**, das nur eingeschaltet werden kann, wenn **Knoten suchen** eingeschaltet ist. Schalten Sie **Knoten suchen** aus, wird auch **Nachverarbeitung** ausgeschaltet.
+
+Experimentelle Funktionen können in späteren Versionen geändert oder entfernt werden.
+
+### Knoten suchen
+
+Mit eingeschaltetem Häkchen **Knoten suchen** listet die Konsole unter jeder gefundenen Seite die gefundenen Elemente (Knoten) auf:
+
+- ein Element wird als sein HTML angezeigt, zum Beispiel `<a href="/about">About</a>`;
+- bei XPath liefert ein Attribut seinen Wert, zum Beispiel `https://example.com` für `//a/@href`, und ein Textknoten seinen Text;
+- jedes Element steht in einer Zeile; ein langes wird in der Konsole mit Auslassungspunkten gekürzt und vollständig in `Knoten kopieren`, `Tabelle kopieren` und in der CSV-Datei angezeigt;
+- die Konsole zeigt die ersten 10 Elemente einer Seite und sagt, wie viele weitere es gibt.
+
+**Grenzen — bitte lesen.** Eine Suche kann sehr viele Knoten finden (zum Beispiel `div` auf einer großen Seite), deshalb hält die Erweiterung das Ergebnis in diesen Grenzen:
+
+- **bis zu 1000 Knoten pro Seite** — die übrigen Knoten einer Seite werden nicht gespeichert;
+- **jeder Knoten bis zu 10000 Zeichen** — ein längerer Knoten wird mit Auslassungspunkten gekürzt;
+- in der Konsole werden die ersten 10 Knoten einer Seite angezeigt, jeweils auf 500 Zeichen gekürzt.
+
+Bei eingeschaltetem Häkchen enthalten `Tabelle kopieren` und die CSV-Datei eine Zeile pro Knoten, und die Seitendaten wiederholen sich in jeder Zeile.
+
+### Nachverarbeitung
+
+**Nachverarbeitung** lässt Sie eigenen JavaScript-Code schreiben, der alle gefundenen Knoten auf einmal verarbeitet, nachdem die Suche jede Seite geprüft hat. Sein Ergebnis ersetzt die Liste der Knoten.
+
+Schreiben Sie in das Textfeld nur den Rumpf der Funktion. Die Erweiterung umschließt ihn so:
+
+```
+function postprocess(found) {
+    ...your code...
+}
+```
+
+`found` ist ein Array von Objekten `{ url, node }`: die Adresse der Seite und ein Knoten, der auf ihr gefunden wurde. Das Array enthält die Knoten aller gefundenen Seiten, in der Reihenfolge der Seiten. Was die Funktion zurückgibt (`return`), ist das Ergebnis. Ein Ergebnis, das kein Array ist, zählt als ein Eintrag.
+
+Beispiele:
+
+```
+return found.map(({url, node}) => url + " " + node.outerHTML);
+```
+
+```
+return [...new Set(found.map(({node}) => node.outerHTML))];
+```
+
+```
+return found.map(({url}) => url);
+```
+
+Was Sie wissen sollten:
+
+- **Der Code läuft einmal**, wenn die Suche beendet ist, über die Knoten aller Seiten.
+- **Vergleichen Sie Zeichenketten, nicht Knoten.** Zwei Knoten mit demselben HTML sind für den Code zwei verschiedene Objekte, daher entfernt ein `Set` aus Knoten keine Duplikate. Verwenden Sie stattdessen `node.outerHTML` (oder `node.value` für ein Attribut).
+- **Das Ergebnis wird nach der Liste der Seiten angezeigt**: Die Konsole zeigt die ersten 10 Zeilen davon, und die Zeile `✅ Ergebnis der Nachverarbeitung: N` nennt die Gesamtzahl. `Ergebnis kopieren` kopiert alle Zeilen, bis zu 100000 Zeilen mit je bis zu 10000 Zeichen.
+- **Dieselben Grenzen** gelten für die Knoten wie bei **Knoten suchen**: bis zu 1000 Knoten pro Seite.
+- **Der Code wird beim Tippen geprüft.** Ein Syntaxfehler wird unter dem Feld angezeigt, und solange er dort steht, startet die Suche nicht.
+- **Ein Fehler beim Ausführen** (zum Beispiel `found[0].node.foo.bar`) stoppt die Suche und wird in der Konsole angezeigt.
+- **Der Code darf höchstens 30 Sekunden laufen.** Ein längerer Lauf wird mit einer Meldung gestoppt.
+- **Speicher.** Die Knoten jeder gefundenen Seite bleiben im Speicher, bis die Suche beendet ist. Bei einer sehr großen Website und einer Anfrage, die fast jede Seite trifft, kann das viel Speicher brauchen; verwenden Sie in diesem Fall eine engere Anfrage.
+- **Der Code kann das Netzwerk nicht erreichen.** Er läuft in einer separaten Seite der Erweiterung ohne Zugriff auf das Internet oder auf die Website.
 
 ## Suche über das Kontextmenü
 
@@ -150,7 +218,7 @@ Die Konsole zeigt pro Prüfung eine Zeile mit der Anzahl der Seiten, die das Pro
 - es fehlt der Canonical-Link, die Seitensprache (`html lang`) oder das Viewport-Meta-Tag;
 - Bilder ohne Alt-Text, Links ohne Text, über `http://` geladene Ressourcen.
 
-Die Schaltfläche `Seiten zeigen` in einer Zeile startet die gewöhnliche Suche nach diesem Problem: Die Seiten erscheinen in der Konsole und in der Zeile **Ergebnisse**, wo Sie sie öffnen, kopieren oder exportieren können. Die Suchanfrage der Prüfung wird in das Suchfeld eingetragen, sodass Sie sehen, wie sie funktioniert, und sie ändern können.
+Die Schaltfläche `Seiten zeigen` in einer Zeile startet die gewöhnliche Suche nach diesem Problem: Die Seiten erscheinen in der Konsole, wo Sie mit den Schaltflächen am Ende sie öffnen, kopieren oder exportieren können. Die Suchanfrage der Prüfung wird in das Suchfeld eingetragen, sodass Sie sehen, wie sie funktioniert, und sie ändern können.
 
 ## Bericht und Löschen gespeicherter Seiten
 
@@ -167,6 +235,7 @@ Die Zahnrad-Schaltfläche in der Ecke der Seitenleiste öffnet die Einstellungen
 - **Nach Abschluss des Scans benachrichtigen** — zeigt am Ende eines Scans eine Systembenachrichtigung. Chrome fragt einmal nach Ihrer Erlaubnis, wenn Sie die Option einschalten.
 - **Willkommensnachricht ausblenden** — die Kurzanleitung wird beim Öffnen der Seitenleiste nicht mehr in der Konsole ausgegeben. Dasselbe bewirkt die Schaltfläche **Diese Nachricht nicht mehr anzeigen** unter der Kurzanleitung.
 - **Suchverlauf** — die Schaltfläche `leeren` entfernt alle gemerkten Anfragen.
+- **Experimentelle Funktionen** — die Schalter für [Knoten suchen und Nachverarbeitung](#experimentelle-funktionen). Beide sind standardmäßig ausgeschaltet.
 - Links zu dieser Anleitung, zur Datenschutzerklärung und zur Liste der Änderungen.
 
 ## Nützliche Suchanfragen
@@ -217,3 +286,6 @@ Einzelheiten: [Datenschutzerklärung](https://lecosson.github.io/001-green-pi-po
 | Das Eingabefeld ist rot | Der Selektor, der Ausdruck oder das Muster enthält einen Fehler: Lesen Sie die Meldung unter dem Feld. |
 | `⚠ Beschäftigt: …` | Ein anderer Vorgang läuft. Warten Sie, bis er endet, oder klicken Sie auf `Vorgang abbrechen`. |
 | Viele Zeilen mit `⚠ HTTP 429` während eines Scans | Die Website begrenzt die Anfragen. Erhöhen Sie die Pause in den [Einstellungen](#einstellungen) und scannen Sie erneut. |
+| `❌ Der Code der Nachverarbeitung ist fehlgeschlagen: …` | Der Code hat einen Fehler. Die Meldung zeigt, welcher. Korrigieren Sie den Code und suchen Sie erneut. |
+| `❌ Der Code der Nachverarbeitung lief länger als 30 s und wurde gestoppt` | Der Code läuft zu lange, meist wegen einer Schleife, die nie endet. Vereinfachen Sie ihn. |
+| Das Häkchen **Nachverarbeitung** in den Einstellungen ist grau | Schalten Sie zuerst **Knoten suchen** ein. |

@@ -57,9 +57,8 @@ Le panneau travaille toujours avec le site de l'onglet actif. Passez à un autre
 | 1 | **Actions** | `Analyser le site`, `Audit SEO`, `Rapport`, `Vider le journal`, `Interrompre` |
 | 2 | **État**, **Site**, **Dernière analyse**, **Analysées** | Ce que fait l'extension, le site de l'onglet actif, la date de son analyse et le nombre de pages enregistrées |
 | 3 | **Recherche** | La liste des types de recherche, le champ de requête et le bouton `Rechercher` |
-| 4 | **Résultats** | Les boutons pour les pages trouvées ; la ligne apparaît dès que quelque chose est trouvé |
-| 5 | Console | Les messages de progression et les pages trouvées |
-| 6 | Paramètres | Le bouton en forme d'engrenage dans le coin |
+| 4 | Console | Messages de progression, pages trouvées et, après une recherche avec résultats, les boutons des résultats en bas |
+| 5 | Paramètres | Le bouton en forme d'engrenage dans le coin |
 
 Dans un panneau étroit, les commandes sont en haut et la console en dessous. Élargissez le panneau, et elles se placent côte à côte.
 
@@ -101,7 +100,8 @@ En détail :
 - **texte** et **source** ne tiennent pas compte de la casse : `Price` trouve `price` et `PRICE`. Les expressions régulières non plus.
 - **La requête est vérifiée pendant la saisie.** Un sélecteur CSS, une expression XPath ou une expression régulière incorrects sont signalés en rouge avec une explication, et la recherche ne démarre pas.
 - **La requête reste dans le champ quand vous changez de type.** Vous avez saisi un texte et voulez le chercher dans le code source ? Changez simplement de type.
-- **Chaque page trouvée occupe une ligne de la console** : le lien, le titre et le nombre d'occurrences entre parenthèses. Un clic sur le lien ouvre la page dans un nouvel onglet. Après une recherche de type **texte**, le lien fait défiler la page ouverte jusqu'aux mots trouvés.
+- **Chaque page trouvée occupe deux lignes de la console** : le lien, puis en dessous le titre et le nombre d'occurrences entre parenthèses. Un lien ou un titre long est coupé par des points de suspension. Un clic sur le lien ouvre la page dans un nouvel onglet. Après une recherche de type **texte**, le lien fait défiler la page ouverte jusqu'aux mots trouvés.
+- **CSS et XPath peuvent afficher les éléments eux-mêmes.** Il s'agit d'une fonction expérimentale, voir [Fonctions expérimentales](#fonctions-expérimentales). Si elle est activée, la case **Rechercher les nœuds** apparaît sous la ligne de recherche.
 - **Gardez le panneau ouvert pendant la recherche.** Le fermer arrête la recherche.
 
 ### Historique des recherches
@@ -112,7 +112,7 @@ Pour retirer une requête, cliquez sur la croix de sa ligne, ou sélectionnez la
 
 ## Utiliser les résultats
 
-Quand une recherche trouve quelque chose, la ligne **Résultats** apparaît :
+Quand une recherche trouve quelque chose, les boutons des résultats apparaissent en bas de la console, sous les pages trouvées :
 
 | Bouton | Ce qu'il fait |
 |--------|---------------|
@@ -120,8 +120,76 @@ Quand une recherche trouve quelque chose, la ligne **Résultats** apparaît :
 | `Copier les URL` | Copie les adresses, une par ligne. |
 | `Copier le tableau` | Copie un tableau : titre, occurrences, adresse. Collez-le dans un document ou un tableur, il reste un tableau. |
 | `Exporter en CSV` | Télécharge `search-results.csv`. |
+| `copier les nœuds` | Seulement après une recherche avec **Rechercher les nœuds** activé : copie tous les nœuds trouvés de toutes les pages, un par ligne. |
+| `copier le résultat` | Seulement après une recherche avec **Post-traitement** activé : copie le résultat de votre code, un élément par ligne. |
 
-Les résultats restent affichés jusqu'à la prochaine recherche, la prochaine analyse ou le passage à un autre site.
+Les boutons restent en bas de la console jusqu'à la prochaine recherche, la prochaine analyse, un clic sur `Vider le journal` ou un passage à un autre site.
+
+## Fonctions expérimentales
+
+Deux fonctions sont expérimentales. Elles sont désactivées par défaut. Activez-les dans les [Paramètres](#paramètres), dans la section **Fonctions expérimentales** :
+
+- **Rechercher les nœuds** — la case **Rechercher les nœuds** sous la ligne de recherche, pour CSS et XPath uniquement ;
+- **Post-traitement** — la case **Post-traitement**, qui ne peut être activée que si **Rechercher les nœuds** est activé. Désactiver **Rechercher les nœuds** désactive aussi **Post-traitement**.
+
+Les fonctions expérimentales peuvent évoluer ou être supprimées dans des versions ultérieures.
+
+### Rechercher les nœuds
+
+Lorsque la case **Rechercher les nœuds** est cochée, la console affiche les éléments trouvés (nœuds) sous chaque page trouvée :
+
+- un élément est affiché sous forme de HTML, par exemple `<a href="/about">About</a>` ;
+- pour XPath, un attribut donne sa valeur, par exemple `https://example.com` pour `//a/@href`, et un nœud de texte donne son texte ;
+- chaque élément tient sur une ligne ; un élément long est coupé par des points de suspension dans la console et affiché en entier dans `copier les nœuds`, `copier le tableau` et dans le fichier CSV ;
+- la console affiche les 10 premiers éléments d'une page et indique combien il y en a d'autres.
+
+**Limites — à lire.** Une recherche peut trouver un très grand nombre de nœuds (par exemple `div` sur une grande page), donc l'extension limite le résultat :
+
+- **jusqu'à 1000 nœuds par page** — les autres nœuds d'une page ne sont pas conservés ;
+- **chaque nœud jusqu'à 10000 caractères** — un nœud plus long est coupé par des points de suspension ;
+- dans la console, les 10 premiers nœuds d'une page sont affichés, chacun coupé à 500 caractères.
+
+Case cochée, `copier le tableau` et le fichier CSV contiennent une ligne par nœud, et les données de la page se répètent dans chaque ligne.
+
+### Post-traitement
+
+**Post-traitement** vous permet d'écrire votre propre JavaScript qui traite d'un seul coup tous les nœuds trouvés, une fois que la recherche a vérifié chaque page. Son résultat remplace la liste des nœuds.
+
+Écrivez uniquement le corps de la fonction dans le champ de texte. L'extension l'encadre ainsi :
+
+```
+function postprocess(found) {
+    ...your code...
+}
+```
+
+`found` est un tableau d'objets `{ url, node }` : l'adresse de la page et un nœud trouvé sur celle-ci. Le tableau contient les nœuds de toutes les pages trouvées, dans l'ordre des pages. Ce que la fonction renvoie (`return`) est le résultat. Un résultat qui n'est pas un tableau compte pour un seul élément.
+
+Exemples :
+
+```
+return found.map(({url, node}) => url + " " + node.outerHTML);
+```
+
+```
+return [...new Set(found.map(({node}) => node.outerHTML))];
+```
+
+```
+return found.map(({url}) => url);
+```
+
+Bon à savoir :
+
+- **Le code s'exécute une seule fois**, quand la recherche est terminée, sur les nœuds de toutes les pages.
+- **Comparez des chaînes, pas des nœuds.** Deux nœuds au même HTML sont deux objets différents pour le code, donc un `Set` de nœuds ne supprime pas les doublons. Utilisez `node.outerHTML` (ou `node.value` pour un attribut).
+- **Le résultat s'affiche après la liste des pages** : la console montre les 10 premières lignes, et la ligne `✅ Résultat du post-traitement : N` donne le total. `copier le résultat` copie toutes les lignes, jusqu'à 100000 lignes de 10000 caractères au plus chacune.
+- **Les mêmes limites** que pour **Rechercher les nœuds** s'appliquent aux nœuds : 1000 nœuds par page au maximum.
+- **Le code est vérifié pendant la saisie.** Une erreur de syntaxe est affichée sous le champ, et la recherche ne démarre pas tant qu'elle est là.
+- **Une erreur à l'exécution** (par exemple `found[0].node.foo.bar`) arrête la recherche et est affichée dans la console.
+- **Le code peut tourner 30 secondes au maximum.** Une exécution plus longue est arrêtée avec un message.
+- **Mémoire.** Les nœuds de chaque page trouvée restent en mémoire jusqu'à la fin de la recherche. Sur un très grand site avec une requête qui correspond à presque toutes les pages, cela peut consommer beaucoup de mémoire ; utilisez alors une requête plus précise.
+- **Le code ne peut pas accéder au réseau.** Il s'exécute dans une page séparée de l'extension, sans accès à Internet ni au site.
 
 ## Recherche depuis le menu de la page
 
@@ -150,7 +218,7 @@ La console affiche une ligne par vérification avec le nombre de pages concerné
 - il manque le lien canonical, la langue de la page (`html lang`) ou la balise meta viewport ;
 - images sans texte alt, liens sans texte, ressources chargées en `http://`.
 
-Le bouton `voir les pages` d'une ligne lance la recherche habituelle de ce problème : les pages apparaissent dans la console et dans la ligne **Résultats**, où vous pouvez les ouvrir, les copier ou les exporter. La requête de la vérification est placée dans le champ de recherche : vous voyez comment elle fonctionne et pouvez la modifier.
+Le bouton `voir les pages` d'une ligne lance la recherche habituelle de ce problème : les pages apparaissent dans la console, où les boutons à sa fin vous permettent de les ouvrir, de les copier ou de les exporter. La requête de la vérification est placée dans le champ de recherche : vous voyez comment elle fonctionne et pouvez la modifier.
 
 ## Rapport et suppression des pages enregistrées
 
@@ -167,6 +235,7 @@ Le bouton en forme d'engrenage dans le coin du panneau ouvre les paramètres :
 - **Notifier à la fin de l'analyse** — affiche une notification système à la fin d'une analyse. Chrome vous demande l'autorisation une seule fois, au moment où vous activez l'option.
 - **Masquer le message de bienvenue** — le guide rapide n'est plus affiché dans la console à l'ouverture du panneau. Le bouton **Ne plus afficher ce message**, sous le guide rapide, fait la même chose.
 - **Historique des recherches** — le bouton `Effacer` supprime toutes les requêtes mémorisées.
+- **Fonctions expérimentales** — les interrupteurs de [Rechercher les nœuds et Post-traitement](#fonctions-expérimentales). Les deux sont désactivées par défaut.
 - Des liens vers ce guide, vers la Politique de confidentialité et vers la liste des nouveautés.
 
 ## Requêtes utiles
@@ -217,3 +286,6 @@ En détail : [Politique de confidentialité](https://lecosson.github.io/001-gre
 | Le champ de requête est rouge | Le sélecteur, l'expression ou le motif contient une erreur : lisez le message sous le champ. |
 | `⚠ Occupé : …` | Une autre opération est en cours. Attendez qu'elle se termine ou cliquez sur `Interrompre`. |
 | Beaucoup de lignes `⚠ HTTP 429` pendant une analyse | Le site limite les requêtes. Augmentez la pause dans les [Paramètres](#paramètres) et relancez l'analyse. |
+| `❌ Échec du code de post-traitement : …` | Le code contient une erreur. Le message indique laquelle. Corrigez le code et relancez la recherche. |
+| `❌ Le code de post-traitement a dépassé 30 s et a été arrêté` | Le code tourne trop longtemps, en général à cause d'une boucle sans fin. Simplifiez-le. |
+| La case **Post-traitement** dans les Paramètres est grisée | Activez d'abord **Rechercher les nœuds**. |
